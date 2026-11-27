@@ -1,0 +1,6 @@
+# Private CTO sprint sheet and local build artifacts stay out of the public repo
+private/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/

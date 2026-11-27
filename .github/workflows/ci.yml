@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile harness modules
+        run: python3 -m py_compile harness/push_gate.py harness/triad_gate.py harness/driver_budget.py harness/handoff.py scripts/collect_telemetry.py
+      - name: Run behavioral contract tests
+        run: python3 -m unittest discover -s tests -v

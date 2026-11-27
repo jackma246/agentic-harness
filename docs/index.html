@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ruiqi (Jack) Ma - Multi-Agent Engineering Harness & Proof of Work</title>
+  <meta name="description" content="Production architecture, tiered pre-push validation gates, cross-family review rubrics, fail-closed HITL controls, and shipped systems built with multi-agent workflows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Ruiqi (Jack) Ma</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">agentic-harness</span>
+      </div>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#architecture">Architecture</a>
+        <a href="#harness">Harness Code</a>
+        <a href="#testing">Green Mirage</a>
+        <a href="#shipped">Shipped Systems</a>
+        <a class="nav-repo" href="https://github.com/jackma246/agentic-harness" target="_blank" rel="noreferrer">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow-row">
+        <span class="pill pill-pass">13 / 13 repos gated</span>
+        <span class="pill">Zero external runtime deps</span>
+        <span class="pill">Updated <span id="stat-date">2026-11-26</span></span>
+      </div>
+      <h1>Directing multi-agent engineering systems at production reliability.</h1>
+      <p class="lead">
+        Staff backend engineer (11 years on 3M+ daily event-driven platforms at 99.999% uptime and cross-team policy DSLs) applying systems engineering discipline to coding agents.
+        This dossier documents the live control plane, tiered pre-push validation gate, cross-family review rubric, and shipped software I run every day.
+      </p>
+
+      <div class="metrics-grid" aria-label="Verified local telemetry">
+        <article class="metric">
+          <div class="metric-value" id="stat-commits">5,168</div>
+          <div class="metric-label">Commits across <span id="stat-repos">13</span> repos</div>
+          <div class="metric-note"><span id="stat-commits-90d">4,216</span> in the last 90 days</div>
+        </article>
+        <article class="metric">
+          <div class="metric-value"><span id="stat-gated">13</span> / <span id="stat-repos-2">13</span></div>
+          <div class="metric-label">Repos with enforced pre-push gates</div>
+          <div class="metric-note">Tier 0 + Tier 1 + risk-triggered Tier 2</div>
+        </article>
+        <article class="metric">
+          <div class="metric-value" id="stat-tests">1,111</div>
+          <div class="metric-label">Behavioral tests on control plane</div>
+          <div class="metric-note">Pruned from 1,432 (cut 647k noise assertions)</div>
+        </article>
+        <article class="metric">
+          <div class="metric-value">4</div>
+          <div class="metric-label">Live / shipped production apps</div>
+          <div class="metric-note">Web, Stripe commerce, and iOS App Store</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 / System Architecture</p>
+          <h2>Human judgment moves to the edges. Verification stays structural.</h2>
+        </div>
+        <p class="section-desc">
+          Click any stage to inspect the contract, the failure mode it prevents, and the runnable module enforcing it.
+        </p>
+      </div>
+
+      <div class="arch-shell">
+        <div class="arch-diagram" role="group" aria-label="Agentic engineering pipeline stages">
+          <svg viewBox="0 0 920 210" class="arch-svg" aria-hidden="true">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C867B" />
+              </marker>
+            </defs>
+            <line x1="205" y1="88" x2="245" y2="88" stroke="#8C867B" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="435" y1="88" x2="475" y2="88" stroke="#8C867B" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="665" y1="88" x2="705" y2="88" stroke="#8C867B" stroke-width="1.5" marker-end="url(#arrow)" />
+            <path d="M 570 156 L 570 184 L 340 184 L 340 158" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+            <text x="455" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#B91C1C">P0/P1 block -> max 2 fix rounds -> escalate</text>
+          </svg>
+
+          <div class="stage-cards">
+            <button type="button" class="stage-card is-active" data-stage="plan">
+              <span class="stage-num">01</span>
+              <span class="stage-title">Plan Contract</span>
+              <span class="stage-sub">Acceptance criteria + non-goals on disk</span>
+            </button>
+            <button type="button" class="stage-card" data-stage="integrate">
+              <span class="stage-num">02</span>
+              <span class="stage-title">Isolated Slices</span>
+              <span class="stage-sub">Git worktrees + quota-aware driver routing</span>
+            </button>
+            <button type="button" class="stage-card" data-stage="validate">
+              <span class="stage-num">03</span>
+              <span class="stage-title">Tiered Push Gate</span>
+              <span class="stage-sub">T0 hygiene, T1 checks, T2 cross-family Astra</span>
+            </button>
+            <button type="button" class="stage-card" data-stage="hitl">
+              <span class="stage-num">04</span>
+              <span class="stage-title">Fail-Closed HITL</span>
+              <span class="stage-sub">Dispatch ApprovalGuard + gated merges</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="arch-detail" id="stage-detail" aria-live="polite">
+          <!-- Hydrated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough" class="section container">
+      <div class="walkthrough-card">
+        <div class="walkthrough-copy">
+          <p class="kicker">02 / End-to-End Run</p>
+          <h2>3-minute real execution walkthrough</h2>
+          <p>
+            One unedited feature slice moving from written acceptance criteria in a linked worktree through a live Tier 0-2 validation gate catch and gated merge inside Dispatch.
+          </p>
+          <ol class="chapter-list">
+            <li><span class="mono">0:00</span><span>Spec contract &amp; quota-aware driver selection (<span class="mono">driver-budget</span>)</span></li>
+            <li><span class="mono">0:45</span><span>Isolated worktree implementation &amp; ApprovalGuard prompt handling</span></li>
+            <li><span class="mono">1:30</span><span><span class="mono">push-gate</span> blocking a secret/bloat defect and triggering cross-family Astra review</span></li>
+            <li><span class="mono">2:20</span><span>SHA-cached pass receipt &amp; worktree merge inside Dispatch</span></li>
+          </ol>
+        </div>
+        <div class="walkthrough-player" id="walkthrough-player">
+          <div class="terminal-preview">
+            <div class="term-bar">
+              <span></span><span></span><span></span>
+              <span class="term-title">push-gate run --mode merge --repo agent-assistant</span>
+            </div>
+            <pre class="term-body"><code>$ push-gate run --repo ~/projects/agent-assistant --mode merge
+[tier 0] secret, .env, worktree, bloat lint .. PASS (18ms)
+[tier 1] tsc + biome + bun test (68 files) ... PASS (18.4s)
+[tier 2] high-risk: src/server/git/actions.ts
+         reviewer: Astra (Codex, read-only)
+         rubric: file:line + execution trace
+[tier 2] verdict: 0 P0/P1, 1 P2 logged ....... PASS (22.1s)
+[cache ] saved sha256:9f4a8c1b -> .git/.pushgate-cache.json
+[gate  ] PASS agent-assistant@beef8de [bun]</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harness" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 / Runnable Open-Source Harness</p>
+          <h2>Four primitives, zero framework lock-in.</h2>
+        </div>
+        <p class="section-desc">
+          Standard library Python and strict TypeScript. Extracted directly from the tooling running on this workstation.
+        </p>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="Harness modules">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="push-gate">push_gate.py</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="triad-gate">triad_gate.py</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="approval-guard">approval_guard.ts</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="routing">driver_budget + handoff</button>
+      </div>
+
+      <div class="inspector-panel" id="inspector-panel">
+        <!-- Hydrated by app.js -->
+      </div>
+    </section>
+
+    <section id="testing" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 / Defeating the Green Mirage</p>
+          <h2>Pruned tests beat inflated coverage.</h2>
+        </div>
+        <p class="section-desc">
+          Coding agents default to writing mock-heavy, implementation-coupled tests that turn CI green while missing real regressions.
+          Auditing 960 test files across 13 repos surfaced exact anti-patterns we now lint at push time.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Real audit receipt: Dispatch control plane</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="num">Before</th>
+                <th class="num">After</th>
+                <th>What changed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Test files</td>
+                <td class="num mono">96</td>
+                <td class="num mono">68</td>
+                <td>Deleted 28 pure UI-copy, pixel-height, and animation-weight micro-tests</td>
+              </tr>
+              <tr>
+                <td>Total tests</td>
+                <td class="num mono">1,432</td>
+                <td class="num mono">1,111</td>
+                <td>Kept 100% of guard, containment, parser, push, git, MCP, and ACP boundary tests</td>
+              </tr>
+              <tr>
+                <td>Assertion calls</td>
+                <td class="num mono">652,459</td>
+                <td class="num mono">4,667</td>
+                <td>Eliminated 647k noisy loop/blend assertions with zero loss in boundary coverage</td>
+              </tr>
+              <tr>
+                <td>Slowest test</td>
+                <td class="num mono">5,108ms</td>
+                <td class="num mono">350ms</td>
+                <td>Replaced default 5s wall-clock send timeout with injected 250ms test timeout</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Enforced testing policy (all 3 agent drivers)</h3>
+          <div class="policy-split">
+            <div>
+              <h4 class="tag-keep">Keep &amp; invest in</h4>
+              <ul class="clean-list">
+                <li>System boundary &amp; contract tests (auth, parsers, path containment, webhooks, DB constraints)</li>
+                <li>State-machine safety invariants (money, deletes, keystrokes, git/deploy mutations)</li>
+                <li>Sociable integration tests on real temp DBs and real temp git repos</li>
+                <li>Property invariants on pure solvers and parsers</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="tag-cut">Delete on sight</h4>
+              <ul class="clean-list">
+                <li>Tautological tests generated by reading implementation instead of specs</li>
+                <li>Over-mocked solitary unit tests asserting internal helper call sequences</li>
+                <li>Exact CSS, label text, chip order, or animation curve micro-tests</li>
+                <li>Type-system duplicates, giant snapshots, and multi-second wall-clock sleeps</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shipped" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">05 / Shipped Systems</p>
+          <h2>Production software built inside this loop.</h2>
+        </div>
+        <p class="section-desc">
+          Personal-machine projects only (zero employer IP). Every system below ships real code through isolated branches and deterministic gates.
+        </p>
+      </div>
+
+      <div class="shipped-grid" id="shipped-grid">
+        <!-- Hydrated from telemetry.json -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-name">Ruiqi (Jack) Ma</div>
+        <div class="footer-meta">Staff Software Engineer &middot; Distributed Platforms &amp; Agentic Systems &middot; San Jose, CA</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jackma246/agentic-harness" target="_blank" rel="noreferrer">Harness Repo</a>
+        <a href="https://github.com/jackma246" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/jack-ma-049a0666/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:ruiqi.j.ma@gmail.com">ruiqi.j.ma@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

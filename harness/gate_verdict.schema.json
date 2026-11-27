@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reviewer", "lane", "verdict", "summary", "findings"],
+  "properties": {
+    "reviewer": {
+      "type": "string",
+      "enum": ["astra", "fable", "neon"]
+    },
+    "lane": {
+      "type": "string",
+      "enum": ["correctness", "architecture_taste", "visual_runtime"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "warn", "block"]
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise 1-3 sentence assessment for this lane."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "line", "title", "detail", "fix"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "nit"]
+          },
+          "file": {
+            "type": ["string", "null"]
+          },
+          "line": {
+            "type": ["integer", "null"]
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

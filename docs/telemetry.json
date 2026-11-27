@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-11-26",
+  "total_commits": 5170,
+  "commits_90d": 4218,
+  "active_repos": 13,
+  "gated_repos": 13,
+  "dispatch_tests_before": 1432,
+  "dispatch_tests_after": 1111,
+  "dispatch_assertions_before": 652459,
+  "dispatch_assertions_after": 4667,
+  "dispatch_files_before": 96,
+  "dispatch_files_after": 68,
+  "shipped_products": [
+    {
+      "name": "Dispatch (Local Agent Control Plane)",
+      "kind": "Systems / Control Plane",
+      "metrics": "72.9k LOC TypeScript | 1,111 behavioral tests | 13/13 repos gated",
+      "summary": "Local control plane supervising Claude Code, Codex, and Gemini sessions over Unix sockets with ApprovalGuard prompt fingerprinting, hand-rolled RFC 8291/8292 Web Push, offline MLX Whisper dictation, and gated worktree merges.",
+      "url": "https://github.com/jackma246/agentic-harness"
+    },
+    {
+      "name": "Mama It's Me",
+      "kind": "Live Production AI Commerce",
+      "metrics": "539 commits | 52.5k LOC | Next.js + Postgres + Stripe + Prodigi",
+      "summary": "Personalized children's picture-book platform turning family photos into consistent characters across 9 illustration styles with dual-provider image generation (OpenAI + Gemini), Stripe checkout, and automated print fulfillment.",
+      "url": "https://mamaitsme.com"
+    },
+    {
+      "name": "Mochitama",
+      "kind": "Shipped iOS App Store",
+      "metrics": "2,124 commits | 178.7k LOC | Live on App Store (v1.2+)",
+      "summary": "Native iOS virtual companion app shipped end to end through multi-agent implementation, visual parity reviews, and isolated worktree slices.",
+      "url": ""
+    },
+    {
+      "name": "Job Radar v3",
+      "kind": "Deterministic AI Pipeline",
+      "metrics": "4.2k LOC zero-dep Python stdlib | Mechanical fact-checker",
+      "summary": "Multi-ATS ingestion and rubric-scoring pipeline enforcing deterministic filtering before LLM spend, mechanical verification rejecting any number not in the base resume, and headless Chrome 1-page PDF gating.",
+      "url": ""
+    },
+    {
+      "name": "Dip & Sprinkle",
+      "kind": "Live Production E-Commerce",
+      "metrics": "297 commits | 35.2k LOC | Public repo",
+      "summary": "Production storefront for a Bay Area cottage-food bakery with custom order workflows and mobile catalog.",
+      "url": "https://dipsprinkle.com"
+    }
+  ]
+}
