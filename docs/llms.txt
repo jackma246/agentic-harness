@@ -48,14 +48,13 @@
 - Live: https://mamaitsme.com
 - Personalized picture-book platform (Next.js, Postgres, Stripe, Prodigi print fulfillment) maintaining character consistency across 9 illustration styles via dual-provider image generation (OpenAI + Gemini).
 
-### 4. Additional Shipped Apps & Research
+### 4. Additional Shipped Apps & Projects
 - Mochitama: Pixel-art iOS virtual pet live on the App Store (2,124 commits).
 - Dip & Sprinkle: Production bakery storefront (https://dipsprinkle.com, public repo https://github.com/jackma246/luna-rose-sweets).
-- Job Radar v3: 4.2k lines of zero-dependency Python stdlib with deterministic ATS filtering, numeric-hallucination guard on generated resume bullets, and headless Chrome 1-page PDF verification.
-- Sports Market Scanner (paper-only research): 6-league scanner (NBA, NFL, NHL, NCAAB, NCAAF, EPL) with vig-stripped fair value, fractional Kelly sizing, point-in-time SQLite tape recording, and counterfactual replay. Kept strictly paper-only after replay exposed adverse selection on passive maker fills.
+- Shuttle Break: Competitive 1v1 cel-shaded badminton game (Godot 4 + Roblox) with deterministic quadratic-drag shuttle physics, lag-compensated server hit validation (~120ms), and ELO matchmaking.
+- x-intake: Local CLI and Telegram ingestion router that scores links against active Obsidian vault goals, maintains shared markdown memory across Claude, Codex, and Gemini, and routes high-signal items into live agent sessions.
 
 ## Engineering Trade-Offs & Boundaries
 - Cross-family review: Same-model self-review correlates on blind spots; Tier 2 routes correctness review to a different provider family with strict P0/P1 proof requirements.
 - Test-suite hygiene: Pruned 28 brittle UI micro-test files in Dispatch (652k -> 4.7k expect calls) and replaced 5s wall-clock test sleeps with injected 250ms timeouts to avoid green-mirage CI.
-- Negative results respected: Sports scanner stayed paper-only once counterfactual replay proved maker adverse selection.
 - IP & COI boundary: All public code and side apps were built on personal hardware and personal time with zero employer code; advisory and setup engagements are strictly non-fintech.
