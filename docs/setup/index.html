@@ -3,22 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#f5f5f7">
 <title>Jack Ma - Multi-Agent Engineering &amp; Validation Gate Setup</title>
 <meta name="description" content="Fixed-scope 1-week setup for Series A/B non-fintech engineering teams: zero-dependency pre-push and CI validation gates, repo agent contracts, and live engineering handoff.">
 <link rel="alternate" type="text/markdown" title="LLM-readable engineering dossier" href="../llms.txt">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Roll Out Multi-Agent Coding Without Shipping Broken PRs">
+<meta property="og:title" content="Multi-Agent Coding. Without Shipping Broken PRs.">
 <meta property="og:description" content="Fixed-scope 1-week setup: zero-dependency pre-push gates, cross-family risk review, repo agent contracts, and team handoff.">
 <meta property="og:url" content="https://jackma246.github.io/agentic-harness/setup/">
 <meta property="og:image" content="https://jackma246.github.io/agentic-harness/assets/og-setup.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roll Out Multi-Agent Coding Without Shipping Broken PRs">
+<meta name="twitter:title" content="Multi-Agent Coding. Without Shipping Broken PRs.">
 <meta name="twitter:description" content="Fixed-scope 1-week setup for engineering teams: tiered validation gates, agent contracts, and team handoff.">
 <meta name="twitter:image" content="https://jackma246.github.io/agentic-harness/assets/og-setup.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,76 +33,90 @@
 </script>
 <style>
 :root{
-  --bg:#fafafa;
-  --ink:#09090b;
-  --mute:#52525b;
-  --line:#e4e4e7;
-  --accent:#1d4ed8;
-  --font:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --text-heading:1.75rem;
-  --text-body:1rem;
+  --bg:#f5f5f7;
+  --ink:#1d1d1f;
+  --mute:#6e6e73;
+  --line:#d2d2d7;
+  --accent:#0066cc;
+  --cta:#0071e3;
+  --cta-hover:#0077ed;
+  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Monaco,monospace;
+  --text-heading:2rem;
+  --text-body:1.0625rem;
   --text-sm:0.875rem;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--text-body);line-height:1.6;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--text-body);line-height:1.47059;letter-spacing:-0.022em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-.nav{display:flex;justify-content:space-between;align-items:baseline;gap:12px 20px;padding:24px 0 16px;flex-wrap:wrap}
-.brand{font-size:1.25rem;font-weight:700;letter-spacing:-0.03em;color:var(--ink);white-space:nowrap}
-.nav-links{display:flex;align-items:center;gap:10px 18px;font-size:var(--text-sm);color:var(--mute);flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;padding:18px 0 12px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-size:1.3125rem;font-weight:600;letter-spacing:-0.015em;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:8px 18px;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute);flex-wrap:wrap}
 .nav-links a{white-space:nowrap;transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .nav-links a:hover{color:var(--ink)}
 
-.hero{padding:36px 0 40px}
-.hero h1{font-size:clamp(2.4rem,5.4vw,4.25rem);font-weight:700;letter-spacing:-0.04em;line-height:1.03;max-width:20ch;margin-bottom:18px}
-.hero-sub{color:var(--mute);max-width:56ch;margin-bottom:24px}
-.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:var(--ink);color:#ffffff;font-size:var(--text-body);font-weight:500;transition:background-color 180ms cubic-bezier(0.22,1,0.36,1)}
-.btn-primary:hover{background:#27272a}
-.text-link{font-size:var(--text-body);font-weight:500;color:var(--accent)}
-.text-link:hover{text-decoration:underline;text-underline-offset:3px}
+.hero{padding:28px 0 36px}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.25rem,5vw,3.75rem);
+  font-weight:600;
+  line-height:1.06;
+  letter-spacing:-0.015em;
+  max-width:22ch;
+  margin-bottom:14px;
+}
+.hero h1 .tone-mute{color:var(--mute)}
+.hero-sub{color:var(--mute);max-width:56ch;margin-bottom:20px}
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 22px;border-radius:980px;
+  background:var(--cta);color:#ffffff;
+  font-size:var(--text-body);font-weight:400;letter-spacing:-0.022em;
+  transition:background-color 180ms cubic-bezier(0.22,1,0.36,1);
+}
+.btn-primary:hover{background:var(--cta-hover)}
 
-.video-stage{margin-top:36px;border-radius:10px;overflow:hidden;border:1px solid #262a36;background:#090a0e}
+.video-stage{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.1);background:#090a0e;box-shadow:0 18px 44px -26px rgba(0,0,0,.25)}
 .video-stage video{width:100%;display:block}
-.video-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#0e1016;border-top:1px solid #232733;color:#cbd5e1;font-size:var(--text-sm)}
+.video-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#111216;border-top:1px solid #26272e;color:#d2d2d7;font-size:var(--text-sm);letter-spacing:-0.01em}
 
-.section{padding:56px 0;border-top:1px solid var(--line)}
-.section h2{font-size:var(--text-heading);font-weight:700;letter-spacing:-0.025em;line-height:1.2;margin-bottom:12px}
-.section-intro{color:var(--mute);max-width:65ch;margin-bottom:28px}
+.section{padding:40px 0;border-top:1px solid var(--line)}
+.section h2{font-family:var(--font-display);font-size:var(--text-heading);font-weight:600;letter-spacing:0.004em;line-height:1.125;margin-bottom:10px}
+.section-intro{color:var(--mute);max-width:65ch;margin-bottom:22px}
 
-/* Genuine 3-stage sequence separated by hairlines */
-.steps{display:grid;grid-template-columns:1fr;gap:28px 36px}
-.step{padding-top:18px;border-top:1px solid var(--ink)}
-.step-label{font-family:var(--mono);font-size:var(--text-sm);color:var(--accent);margin-bottom:6px;display:block}
+.steps{display:grid;grid-template-columns:1fr;gap:24px 32px}
+.step{padding-top:16px;border-top:1px solid var(--line)}
+.step-label{font-size:var(--text-sm);font-weight:600;letter-spacing:-0.01em;color:var(--accent);margin-bottom:6px;display:block}
 .step h3{font-size:var(--text-body);font-weight:600;color:var(--ink);margin-bottom:6px}
 .step p{color:var(--mute);max-width:46ch}
 
-.spec-grid{border-top:1px solid var(--line);margin-top:20px}
-.spec-item{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:4px}
+.spec-grid{border-top:1px solid var(--line);margin-top:16px}
+.spec-item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:4px}
 .spec-item dt{font-size:var(--text-body);font-weight:600;color:var(--ink)}
-.spec-item dd{font-size:var(--text-body);color:var(--mute);max-width:65ch}
+.spec-item dd{font-size:var(--text-body);color:var(--mute);max-width:68ch}
 .spec-item dd a{color:var(--accent)}
 .spec-item dd a:hover{text-decoration:underline;text-underline-offset:3px}
 
-.close-cta{margin-top:36px;padding-top:28px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.close-cta h3{font-size:var(--text-heading);font-weight:700;letter-spacing:-0.025em;margin-bottom:4px}
+.close-cta{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.close-cta h3{font-family:var(--font-display);font-size:var(--text-heading);font-weight:600;letter-spacing:0.004em;line-height:1.125;margin-bottom:4px}
 .close-cta p{color:var(--mute)}
 
-.foot{border-top:1px solid var(--line);padding:28px 0 48px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:var(--text-sm);color:var(--mute)}
-.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.foot{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
 .foot-links a{transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .foot-links a:hover{color:var(--ink)}
 
 @media(min-width:760px){
   .wrap{padding:0 32px}
-  .hero{padding:56px 0 48px}
-  .section{padding:72px 0}
+  .hero{padding:44px 0 40px}
+  .section{padding:52px 0}
   .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
   .spec-item{grid-template-columns:240px 1fr;gap:24px}
 }
@@ -128,18 +139,16 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
   </header>
 
   <section class="hero">
-    <h1>Roll out multi&#8209;agent coding without shipping broken PRs.</h1>
+    <h1>Multi&#8209;agent coding. <span class="tone-mute">Without shipping broken PRs.</span></h1>
     <p class="hero-sub">In one week I install zero-dependency pre-push gates, cross-family risk review, and standing agent repo contracts directly into your codebase.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com?subject=1-Week%20Agentic%20Engineering%20Setup">Email to scope</a>
-    </div>
+    <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com?subject=1-Week%20Agentic%20Engineering%20Setup">Email to scope</a>
 
     <div class="video-stage">
       <video controls playsinline muted preload="metadata" poster="../assets/dispatch-desktop.webp">
         <source src="../assets/dispatch-demo.mp4" type="video/mp4">
       </video>
       <div class="video-cap">
-        <span>Walkthrough: 16 concurrent agents + push-gate blocking a secret in 4ms and SHA-caching pass</span>
+        <span>Walkthrough: 16 concurrent agents plus push-gate blocking a secret in 4ms and SHA-caching pass</span>
         <span>56 seconds</span>
       </div>
     </div>
