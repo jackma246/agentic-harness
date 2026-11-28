@@ -52,7 +52,7 @@
 - Mochitama: Pixel-art iOS virtual pet live on the App Store (2,124 commits).
 - Dip & Sprinkle: Production bakery storefront (https://dipsprinkle.com, public repo https://github.com/jackma246/luna-rose-sweets).
 - Shuttle Break: Competitive 1v1 cel-shaded badminton game (Godot 4 + Roblox) with deterministic quadratic-drag shuttle physics, lag-compensated server hit validation (~120ms), and ELO matchmaking.
-- x-intake: Local CLI and Telegram ingestion router that scores links against active Obsidian vault goals, maintains shared markdown memory across Claude, Codex, and Gemini, and routes high-signal items into live agent sessions.
+- Style & Animation Studio: Local art-direction library and animation pipeline cataloging 91 visual styles with automated prompt extraction, paired with Colab LoRA training, Wan I2V video rendering, VO/SFX synthesis, Swift caption rendering, and a review gallery dashboard.
 
 ## Engineering Trade-Offs & Boundaries
 - Cross-family review: Same-model self-review correlates on blind spots; Tier 2 routes correctness review to a different provider family with strict P0/P1 proof requirements.
