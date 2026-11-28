@@ -1,296 +1,554 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ruiqi (Jack) Ma - Multi-Agent Engineering Harness & Proof of Work</title>
-  <meta name="description" content="Production architecture, tiered pre-push validation gates, cross-family review rubrics, fail-closed HITL controls, and shipped systems built with multi-agent workflows." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe4">
+<title>Jack Ma - Multi-Agent Control Plane, Validation Gates &amp; CFR Solver</title>
+<meta name="description" content="Staff backend engineer in San Jose. Local multi-agent control plane (Dispatch), tiered pre-push and cross-family validation gates, CFR poker solver, and shipped apps.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jack Ma - Dispatch, Validation Gates &amp; CFR Solver">
+<meta property="og:description" content="11 years on 3M+/day platforms. Local multi-agent control plane, open-source pre-push and cross-family gates, CFR poker solver, and shipped apps.">
+<meta property="og:url" content="https://jackma246.github.io/agentic-harness/">
+<meta property="og:image" content="https://jackma246.github.io/agentic-harness/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jack Ma - Dispatch, Validation Gates &amp; CFR Solver">
+<meta name="twitter:description" content="Local multi-agent control plane, open-source pre-push and cross-family gates, CFR poker solver, and shipped apps.">
+<meta name="twitter:image" content="https://jackma246.github.io/agentic-harness/assets/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,200;0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f4efe4;scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:#f4efe4;color:#1c1a16}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+p,h1,h2,h3,h4,ul,ol,dl,dd,figure,table,pre{margin:0;padding:0}
+ul,ol{list-style:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.a{--paper:#f4efe4;--ink:#1c1a16;--mute:#6a6357;--rule:#d6cdbb;--red:#b23f1c;
+  background:var(--paper);color:var(--ink);font-family:"Spectral",Georgia,"Times New Roman",serif;font-size:18px;line-height:1.55;
+  font-variant-numeric:lining-nums;padding-bottom:1px;--pad:20px}
+.a-wrap,.a .a-chapter{max-width:1320px;margin-left:auto;margin-right:auto;padding-left:var(--pad);padding-right:var(--pad)}
+.a-ruled{background:linear-gradient(var(--ink),var(--ink)) var(--pad) 0/calc(100% - 2*var(--pad)) 1px no-repeat}
+.a p+p{margin-top:.9em}
+.a a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.a a:hover{color:var(--red)}
+.a h1,.a h2,.a h3,.a h4{font-weight:300;margin:0}
+.a figcaption{font-style:italic;font-size:15px;color:var(--mute);margin-top:8px}
+.a code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.82em}
+.a .a-go{margin-top:1.1em}
+.a .a-go a,.a-links a{display:inline-block;padding:10px 0;margin-right:22px}
+
+/* Hero */
+.a-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:32px;padding-bottom:44px}
+.a-hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.a-hero h1{font-weight:200;font-size:72px;line-height:.86;letter-spacing:-.04em}
+.a-hero-meta{font-style:italic;color:var(--mute);font-size:16px}
+.a-lede{font-weight:300;font-size:21px;line-height:1.4;letter-spacing:-.005em;max-width:44em}
+.a-links{margin-top:6px !important}
+
+/* Weekly commit chart */
+.a-cad{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:30px;padding-bottom:52px}
+.a-cad h3{font-size:28px;font-weight:300;letter-spacing:-.01em;margin-bottom:8px}
+.a-cad-text,.a-chart{min-width:0}
+.chart-bars{display:flex;align-items:flex-end}
+.chart-bars button{flex:1 1 0;min-width:0;height:100%;background:none;border:0;padding:0;display:flex;align-items:flex-end;cursor:pointer}
+.chart-bars button i{display:block;width:100%}
+.a-chart .chart-read{font-style:italic;color:var(--mute);min-height:1.6em}
+.a-chart .chart-read b{font-style:normal;font-weight:600;color:var(--ink)}
+.a-chart .chart-bars{height:165px;gap:3px;border-bottom:1px solid var(--ink);margin-top:6px}
+.a-chart .chart-bars i{background:var(--ink)}
+.a-chart .chart-bars button[aria-pressed="true"] i{background:var(--red)}
+.a-chart .chart-bars button.partial i{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}
+.a-chart .chart-bars button.partial[aria-pressed="true"] i{background:repeating-linear-gradient(135deg,var(--red) 0 2px,transparent 2px 5px)}
+.a-chart .chart-bars button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.a-chart .chart-x{display:flex;gap:3px;font-size:14px;color:var(--mute);margin-top:6px}
+.a-chart .chart-x span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:visible}
+
+/* Section chapters & spreads */
+.a-chapter,.a-two-head h2{font-weight:200;font-size:50px;line-height:1;letter-spacing:-.03em}
+.a-chapter{padding-top:16px;padding-bottom:26px}
+.a-field{padding:44px 0}
+.a-spread{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.a-spread>*{min-width:0}
+.a-spread-text h3{font-size:36px;line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.a-note{font-style:italic;color:var(--mute)}
+
+/* Dispatch (Main Focus) */
+.a-dispatch{background:var(--ink);color:#efe9dc;padding:48px 0 56px}
+.a-dispatch a:hover{color:#f0b9a3}
+.a-dispatch figcaption{color:#a9a292}
+.a-dispatch-hero{margin-bottom:40px}
+.a-dispatch-hero img{width:100%;border:1px solid #3a362f;box-shadow:0 24px 60px -24px rgba(0,0,0,.75)}
+.a-dispatch-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:24px}
+.a-dispatch-head h2{font-weight:200;font-size:48px;line-height:1;letter-spacing:-.03em}
+.a-dispatch-head p{color:#cfc8b8;max-width:46em}
+.a-guard{min-width:0}
+.cap{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.a-guard .cap{font-size:12.5px;line-height:1.55;color:#cfc8b8;border:1px solid #4a463e;padding:16px 14px;transition:border-color .15s,box-shadow .15s}
+.a-guard .cap .cap-dim{color:#8d8677}
+.a-guard [data-r]{transition:background-color .15s,color .15s}
+.a-guard[data-rule="3"] [data-r~="3"],.a-guard[data-rule="4"] [data-r~="4"],.a-guard[data-rule="5"] [data-r~="5"],
+.a-guard[data-rule="6"] [data-r~="6"],.a-guard[data-rule="7"] [data-r~="7"]{background:#efe9dc;color:var(--ink)}
+.a-guard[data-rule="1"] .cap,.a-guard[data-rule="2"] .cap{border-color:#efe9dc;box-shadow:inset 0 0 0 1px #efe9dc}
+.a-guard ol{margin-top:14px;border-top:1px solid #4a463e}
+.a-guard li{border-bottom:1px solid #4a463e}
+.a-guard li button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:11px 0;min-height:44px;cursor:pointer;color:#a9a292}
+.a-guard li button i{font-style:italic;flex:0 0 1.2em;color:#8d8677}
+.a-guard li button[aria-pressed="true"]{color:#fff}
+.a-guard li button[aria-pressed="true"] i{color:#f0b9a3}
+.a-guard li button:focus-visible{outline:1px solid #efe9dc;outline-offset:2px}
+
+/* Gate pipeline diagram (adapted from Direction C into Monograph) */
+.a-pipe{display:flex;flex-direction:column;margin:22px 0 28px}
+.a-node{border:1px solid var(--ink);background:rgba(255,255,255,.35);padding:10px 14px}
+.a-node b{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.a-node span{display:block;color:var(--mute);font-size:14.5px;font-style:italic;line-height:1.3}
+.a-node.a-end{border-style:dashed;border-color:var(--mute);background:none}
+.a-node.a-risk{border-color:var(--red)}
+.a-node.a-risk b{color:var(--red)}
+.a-arrow{display:block;width:1px;height:18px;margin-left:24px;background:var(--mute);position:relative}
+.a-arrow::after{content:"";position:absolute;left:-4px;bottom:0;border:4.5px solid transparent;border-top-color:var(--mute);border-bottom:0}
+
+/* Two-column engineering sections */
+.a-two{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-top:16px;padding-bottom:56px}
+.a-dispatch+.a-two{background:none;padding-top:52px}
+.a-two>*{min-width:0}
+.a-two-head h2{margin-bottom:18px}
+.a-tiers{margin:1.1em 0;border-top:1px solid var(--rule)}
+.a-tiers>div{padding:14px 0;border-bottom:1px solid var(--rule)}
+.a-tiers dt{font-weight:600}
+.a-tiers dt small{display:block;font-weight:400;font-style:italic;font-size:inherit;color:var(--mute)}
+.a-table{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.a-table th,.a-table td{text-align:right;padding:10px 0 10px 12px;border-bottom:1px solid var(--rule);font-weight:400}
+.a-table thead th{font-style:italic;color:var(--mute);border-bottom-color:var(--ink)}
+.a-table tbody th{text-align:left;padding-left:0}
+.a-table td:last-child{font-weight:600}
+.a-lists{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:34px}
+.a-lists h4{font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+.a-lists li{padding:10px 0;border-top:1px solid var(--rule)}
+
+.a-disk{padding-top:44px;padding-bottom:60px}
+.a-disk h3{font-size:30px;letter-spacing:-.015em;margin-bottom:12px}
+.a-disk p{font-weight:300;font-size:21px;line-height:1.42;max-width:36em}
+
+/* Poker Trainer (#2 Flagship Math Spread) */
+.a-poker{background:#0f161b;color:#e7eef2;padding:52px 0 60px}
+.a-poker figcaption{color:#93a6b2}
+.a-poker a:hover{color:#7ee8df}
+.a-poker-shots{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.a-poker-shots figure{min-width:0}
+.a-poker-shots img{width:100%;border:1px solid #22323d;box-shadow:0 20px 44px -20px rgba(0,0,0,.75)}
+.a-poker-meta{margin-top:18px;border-top:1px solid #243540}
+.a-poker-meta>div{padding:10px 0;border-bottom:1px solid #243540}
+.a-poker-meta dt{font-weight:600;color:#7ee8df;font-size:15.5px}
+.a-poker-meta dd{color:#c6d5de;font-size:16px}
+
+/* Supporting Shipped Products */
+.a-mama{padding-top:52px;padding-bottom:52px}
+.a-plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.a-plates figure{min-width:0}
+
+.a-mochi{background:#dcd4ef}
+.a-mochi figcaption{color:#4b4366}
+.a-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.a-shots figure{min-width:0}
+.a-shots .a-wide{display:none}
+.a-swap-img{position:relative}
+.a-swap-night{position:absolute;left:0;top:0;width:100%;opacity:0;transition:opacity .4s ease}
+.a-swap[data-state="night"] .a-swap-night{opacity:1}
+.a-swap figcaption{display:flex;gap:20px;margin-top:0}
+.a-swap button{background:none;border:0;padding:0;min-height:44px;min-width:44px;text-align:left;font-style:italic;color:#4b4366;opacity:.62;cursor:pointer}
+.a-swap button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.a-swap+.a-wide+.a-wide+figure figcaption{min-height:44px;display:flex;align-items:center;margin-top:0}
+.a-shots img{box-shadow:0 1px 0 rgba(28,26,22,.25),0 14px 30px -14px rgba(40,25,80,.45)}
+
+.a-dip{background:#f1d6d8}
+.a-dip-img img{width:100%}
+
+.a-rows>div{padding:14px 0;border-top:1px solid var(--rule)}
+.a-rows>div:last-child{border-bottom:1px solid var(--rule)}
+.a-rows dt{font-weight:600}
+
+.a-foot{padding-top:22px;padding-bottom:64px;color:var(--mute)}
+.a-foot .a-links{color:var(--ink)}
+.a-foot .a-links a{margin-right:16px}
+
+@media (min-width:760px){
+  .a{font-size:19px;--pad:48px}
+  .a-hero{padding-top:56px;padding-bottom:64px}
+  .a-hero h1{font-size:clamp(112px,13vw,184px);line-height:.82}
+  .a-lede{font-size:clamp(22px,2.1vw,29px);line-height:1.36}
+  .a-cad{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:8.33%;padding-top:40px;padding-bottom:84px;align-items:end}
+  .a-cad h3{font-size:34px}
+  .a-chart .chart-bars{height:240px;gap:8px}
+  .a-chart .chart-x{gap:8px}
+  .a-chapter,.a-two-head h2{font-size:clamp(58px,6.5vw,92px)}
+  .a-chapter{padding-top:20px;padding-bottom:36px}
+  .a-field{padding:84px 0}
+  .a-dispatch{padding:80px 0 92px}
+  .a-dispatch-head{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:8.33%;align-items:end;margin-bottom:32px}
+  .a-dispatch-head h2{font-size:clamp(58px,6.5vw,92px)}
+  .a-spread{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:8.33%;align-items:start}
+  .a-spread-text h3{font-size:clamp(38px,3.8vw,56px);margin-bottom:16px}
+  .a-guard .cap{font-size:14px;padding:22px}
+  .a-pipe{flex-direction:row;align-items:stretch}
+  .a-node{flex:1 1 0;min-width:0}
+  .a-arrow{flex:0 0 26px;width:auto;height:1px;margin:0;align-self:center}
+  .a-arrow::after{left:auto;right:0;bottom:-4px;border:4.5px solid transparent;border-left-color:var(--mute);border-right:0}
+  .a-two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:8.33%;padding-top:20px;padding-bottom:92px}
+  .a-dispatch+.a-two{padding-top:92px}
+  .a-two-head h2{margin-bottom:24px}
+  .a-two-body{padding-top:12px}
+  .a-tiers>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);column-gap:24px}
+  .a-lists{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .a-disk{padding-top:68px;padding-bottom:96px}
+  .a-disk h3{font-size:38px}
+  .a-disk p{font-size:clamp(22px,2.1vw,29px);line-height:1.36}
+  .a-poker{padding:88px 0 96px}
+  .a-poker-shots{gap:22px}
+  .a-mama{padding-top:88px;padding-bottom:88px}
+  .a-mama .a-spread-text{position:sticky;top:36px}
+  .a-plates{gap:20px 16px}
+  .a-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .a-swap{display:none}
+  .a-shots .a-wide{display:block}
+  .a-swap+.a-wide+.a-wide+figure figcaption{min-height:0;display:block;margin-top:8px}
+  .a-dip .a-spread{grid-template-columns:minmax(0,5fr) minmax(0,5fr);align-items:center}
+  .a-rows>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);column-gap:24px}
+  .a-foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">Ruiqi (Jack) Ma</span>
-        <span class="brand-sep">/</span>
-        <span class="brand-sub">agentic-harness</span>
-      </div>
-      <nav class="topnav" aria-label="Primary">
-        <a href="#architecture">Architecture</a>
-        <a href="#harness">Harness Code</a>
-        <a href="#testing">Green Mirage</a>
-        <a href="#shipped">Shipped Systems</a>
-        <a class="nav-repo" href="https://github.com/jackma246/agentic-harness" target="_blank" rel="noreferrer">GitHub Repo</a>
-      </nav>
+<main class="a">
+
+  <header class="a-wrap a-hero">
+    <div class="a-hero-top">
+      <h1>Jack Ma</h1>
+      <p class="a-hero-meta">Staff backend engineer, San Jose</p>
     </div>
+    <p class="a-lede">I've spent 11 years building onboarding, provisioning and policy platforms for a payments company. On my own time I run Claude Code, Codex and Gemini across 13 personal repos and build the systems around them: a local multi-agent control plane, tiered pre-push and cross-family validation gates, a CFR poker solver, plus a few shipped apps.</p>
+    <p class="a-links">
+      <a href="#dispatch">Dispatch</a>
+      <a href="#gates">The gates</a>
+      <a href="#poker">CFR Solver</a>
+      <a href="https://github.com/jackma246/agentic-harness">Harness repo</a>
+      <a href="https://github.com/jackma246">GitHub</a>
+      <a href="https://www.linkedin.com/in/jack-ma-049a0666/">LinkedIn</a>
+      <a href="mailto:ruiqi.j.ma@gmail.com">Email</a>
+    </p>
   </header>
 
-  <main>
-    <section class="hero container">
-      <div class="eyebrow-row">
-        <span class="pill pill-pass">13 / 13 repos gated</span>
-        <span class="pill">Zero external runtime deps</span>
-        <span class="pill">Updated <span id="stat-date">2026-11-26</span></span>
-      </div>
-      <h1>Directing multi-agent engineering systems at production reliability.</h1>
-      <p class="lead">
-        Staff backend engineer (11 years on 3M+ daily event-driven platforms at 99.999% uptime and cross-team policy DSLs) applying systems engineering discipline to coding agents.
-        This dossier documents the live control plane, tiered pre-push validation gate, cross-family review rubric, and shipped software I run every day.
-      </p>
-
-      <div class="metrics-grid" aria-label="Verified local telemetry">
-        <article class="metric">
-          <div class="metric-value" id="stat-commits">5,168</div>
-          <div class="metric-label">Commits across <span id="stat-repos">13</span> repos</div>
-          <div class="metric-note"><span id="stat-commits-90d">4,216</span> in the last 90 days</div>
-        </article>
-        <article class="metric">
-          <div class="metric-value"><span id="stat-gated">13</span> / <span id="stat-repos-2">13</span></div>
-          <div class="metric-label">Repos with enforced pre-push gates</div>
-          <div class="metric-note">Tier 0 + Tier 1 + risk-triggered Tier 2</div>
-        </article>
-        <article class="metric">
-          <div class="metric-value" id="stat-tests">1,111</div>
-          <div class="metric-label">Behavioral tests on control plane</div>
-          <div class="metric-note">Pruned from 1,432 (cut 647k noise assertions)</div>
-        </article>
-        <article class="metric">
-          <div class="metric-value">4</div>
-          <div class="metric-label">Live / shipped production apps</div>
-          <div class="metric-note">Web, Stripe commerce, and iOS App Store</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="architecture" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">01 / System Architecture</p>
-          <h2>Human judgment moves to the edges. Verification stays structural.</h2>
-        </div>
-        <p class="section-desc">
-          Click any stage to inspect the contract, the failure mode it prevents, and the runnable module enforcing it.
-        </p>
+  <section id="dispatch" class="a-field a-dispatch">
+    <div class="a-wrap">
+      <div class="a-dispatch-head">
+        <h2>Dispatch</h2>
+        <p>The local control plane I run every day on my Mac to supervise Claude Code, Codex and Gemini sessions over Unix sockets. 72.9k lines of TypeScript, 1,111 behavioral tests, live 5-hour and 7-day quota rings across all three providers, hand-rolled RFC 8291 and RFC 8292 Web Push encryption on <code>node:crypto</code>, offline MLX Whisper dictation, and gated worktree merges.</p>
       </div>
 
-      <div class="arch-shell">
-        <div class="arch-diagram" role="group" aria-label="Agentic engineering pipeline stages">
-          <svg viewBox="0 0 920 210" class="arch-svg" aria-hidden="true">
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C867B" />
-              </marker>
-            </defs>
-            <line x1="205" y1="88" x2="245" y2="88" stroke="#8C867B" stroke-width="1.5" marker-end="url(#arrow)" />
-            <line x1="435" y1="88" x2="475" y2="88" stroke="#8C867B" stroke-width="1.5" marker-end="url(#arrow)" />
-            <line x1="665" y1="88" x2="705" y2="88" stroke="#8C867B" stroke-width="1.5" marker-end="url(#arrow)" />
-            <path d="M 570 156 L 570 184 L 340 184 L 340 158" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrow)" />
-            <text x="455" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#B91C1C">P0/P1 block -> max 2 fix rounds -> escalate</text>
-          </svg>
+      <figure class="a-dispatch-hero">
+        <img src="./assets/dispatch-desktop.webp" width="1440" height="900" alt="Dispatch desktop control plane running against its fictional demo world: top bar with Claude, Gemini and Codex 5h/7d quota rings, 16 open sessions on the right, live permission approval card for a Fastlane command, mail/todos/server status on the left">
+        <figcaption>Dispatch running against its fictional demo world (<code>bun scripts/dev-room.ts --world demo</code>): three-provider quota rings, 16 concurrent agent sessions, a live permission prompt, local server monitors, and voice dictation.</figcaption>
+      </figure>
 
-          <div class="stage-cards">
-            <button type="button" class="stage-card is-active" data-stage="plan">
-              <span class="stage-num">01</span>
-              <span class="stage-title">Plan Contract</span>
-              <span class="stage-sub">Acceptance criteria + non-goals on disk</span>
-            </button>
-            <button type="button" class="stage-card" data-stage="integrate">
-              <span class="stage-num">02</span>
-              <span class="stage-title">Isolated Slices</span>
-              <span class="stage-sub">Git worktrees + quota-aware driver routing</span>
-            </button>
-            <button type="button" class="stage-card" data-stage="validate">
-              <span class="stage-num">03</span>
-              <span class="stage-title">Tiered Push Gate</span>
-              <span class="stage-sub">T0 hygiene, T1 checks, T2 cross-family Astra</span>
-            </button>
-            <button type="button" class="stage-card" data-stage="hitl">
-              <span class="stage-num">04</span>
-              <span class="stage-title">Fail-Closed HITL</span>
-              <span class="stage-sub">Dispatch ApprovalGuard + gated merges</span>
-            </button>
-          </div>
+      <div class="a-spread">
+        <div class="a-spread-text">
+          <h3>ApprovalGuard</h3>
+          <p>When an agent stops on a permission prompt, I pick an answer in Dispatch and it sends the keystrokes. <code>ApprovalGuard</code> decides whether those keystrokes are safe to send.</p>
+          <p>The capture on the right is a real Claude Code prompt from the test fixtures. Before Enter goes out, the guard runs seven checks in order, and if any of them fails, nothing is sent. There is no auto-approve, no approve-all and no remembered permission. Tap any rule to highlight what it reads.</p>
+          <p class="a-go"><a href="https://github.com/jackma246/agentic-harness/blob/main/harness/approval_guard.ts">Read approval_guard.ts</a></p>
         </div>
 
-        <div class="arch-detail" id="stage-detail" aria-live="polite">
-          <!-- Hydrated by app.js -->
-        </div>
-      </div>
-    </section>
+        <div class="a-guard" data-guard data-rule="4">
+          <pre class="cap"><span class="cap-dim">❯ Run this exact shell command and nothing else: echo frontdoor-ok &gt; out.txt</span>
 
-    <section id="walkthrough" class="section container">
-      <div class="walkthrough-card">
-        <div class="walkthrough-copy">
-          <p class="kicker">02 / End-to-End Run</p>
-          <h2>3-minute real execution walkthrough</h2>
-          <p>
-            One unedited feature slice moving from written acceptance criteria in a linked worktree through a live Tier 0-2 validation gate catch and gated merge inside Dispatch.
-          </p>
-          <ol class="chapter-list">
-            <li><span class="mono">0:00</span><span>Spec contract &amp; quota-aware driver selection (<span class="mono">driver-budget</span>)</span></li>
-            <li><span class="mono">0:45</span><span>Isolated worktree implementation &amp; ApprovalGuard prompt handling</span></li>
-            <li><span class="mono">1:30</span><span><span class="mono">push-gate</span> blocking a secret/bloat defect and triggering cross-family Astra review</span></li>
-            <li><span class="mono">2:20</span><span>SHA-cached pass receipt &amp; worktree merge inside Dispatch</span></li>
+<span data-r="3 4"> Bash command
+ Write frontdoor-ok to out.txt
+ ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ echo frontdoor-ok &gt; out.txt
+ ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?</span>
+<span data-r="3 5"> <span data-r="6">❯</span> <span data-r="4 7">1. Yes</span>
+   2. Yes, and always allow access to /…/work/cl1 from this project
+   3. Yes, and switch to auto mode
+   4. No</span>
+
+<span class="cap-dim"> Esc to cancel · Tab to amend</span></pre>
+          <ol>
+            <li><button type="button" data-rule-btn="1" aria-pressed="false"><i>1</i><span>Only one action per session can be in flight.</span></button></li>
+            <li><button type="button" data-rule-btn="2" aria-pressed="false"><i>2</i><span>The agent has to still be blocked right now.</span></button></li>
+            <li><button type="button" data-rule-btn="3" aria-pressed="false"><i>3</i><span>The screen is read again and parsed. If it doesn't parse, stop.</span></button></li>
+            <li><button type="button" data-rule-btn="4" aria-pressed="true"><i>4</i><span>The sha256 fingerprint of the prompt and the label of the chosen option both have to match what I saw.</span></button></li>
+            <li><button type="button" data-rule-btn="5" aria-pressed="false"><i>5</i><span>The cursor never moves across a free-text row.</span></button></li>
+            <li><button type="button" data-rule-btn="6" aria-pressed="false"><i>6</i><span>The cursor moves, and the guard waits until the screen shows it on the target option.</span></button></li>
+            <li><button type="button" data-rule-btn="7" aria-pressed="false"><i>7</i><span>Enter is pressed, and the guard confirms the agent left the prompt.</span></button></li>
           </ol>
         </div>
-        <div class="walkthrough-player" id="walkthrough-player">
-          <div class="terminal-preview">
-            <div class="term-bar">
-              <span></span><span></span><span></span>
-              <span class="term-title">push-gate run --mode merge --repo agent-assistant</span>
-            </div>
-            <pre class="term-body"><code>$ push-gate run --repo ~/projects/agent-assistant --mode merge
-[tier 0] secret, .env, worktree, bloat lint .. PASS (18ms)
-[tier 1] tsc + biome + bun test (68 files) ... PASS (18.4s)
-[tier 2] high-risk: src/server/git/actions.ts
-         reviewer: Astra (Codex, read-only)
-         rubric: file:line + execution trace
-[tier 2] verdict: 0 P0/P1, 1 P2 logged ....... PASS (22.1s)
-[cache ] saved sha256:9f4a8c1b -> .git/.pushgate-cache.json
-[gate  ] PASS agent-assistant@beef8de [bun]</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="harness" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">03 / Runnable Open-Source Harness</p>
-          <h2>Four primitives, zero framework lock-in.</h2>
-        </div>
-        <p class="section-desc">
-          Standard library Python and strict TypeScript. Extracted directly from the tooling running on this workstation.
-        </p>
-      </div>
-
-      <div class="tabs-bar" role="tablist" aria-label="Harness modules">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="push-gate">push_gate.py</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="triad-gate">triad_gate.py</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="approval-guard">approval_guard.ts</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="routing">driver_budget + handoff</button>
-      </div>
-
-      <div class="inspector-panel" id="inspector-panel">
-        <!-- Hydrated by app.js -->
-      </div>
-    </section>
-
-    <section id="testing" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">04 / Defeating the Green Mirage</p>
-          <h2>Pruned tests beat inflated coverage.</h2>
-        </div>
-        <p class="section-desc">
-          Coding agents default to writing mock-heavy, implementation-coupled tests that turn CI green while missing real regressions.
-          Auditing 960 test files across 13 repos surfaced exact anti-patterns we now lint at push time.
-        </p>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <h3>Real audit receipt: Dispatch control plane</h3>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Metric</th>
-                <th class="num">Before</th>
-                <th class="num">After</th>
-                <th>What changed</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Test files</td>
-                <td class="num mono">96</td>
-                <td class="num mono">68</td>
-                <td>Deleted 28 pure UI-copy, pixel-height, and animation-weight micro-tests</td>
-              </tr>
-              <tr>
-                <td>Total tests</td>
-                <td class="num mono">1,432</td>
-                <td class="num mono">1,111</td>
-                <td>Kept 100% of guard, containment, parser, push, git, MCP, and ACP boundary tests</td>
-              </tr>
-              <tr>
-                <td>Assertion calls</td>
-                <td class="num mono">652,459</td>
-                <td class="num mono">4,667</td>
-                <td>Eliminated 647k noisy loop/blend assertions with zero loss in boundary coverage</td>
-              </tr>
-              <tr>
-                <td>Slowest test</td>
-                <td class="num mono">5,108ms</td>
-                <td class="num mono">350ms</td>
-                <td>Replaced default 5s wall-clock send timeout with injected 250ms test timeout</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3>Enforced testing policy (all 3 agent drivers)</h3>
-          <div class="policy-split">
-            <div>
-              <h4 class="tag-keep">Keep &amp; invest in</h4>
-              <ul class="clean-list">
-                <li>System boundary &amp; contract tests (auth, parsers, path containment, webhooks, DB constraints)</li>
-                <li>State-machine safety invariants (money, deletes, keystrokes, git/deploy mutations)</li>
-                <li>Sociable integration tests on real temp DBs and real temp git repos</li>
-                <li>Property invariants on pure solvers and parsers</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="tag-cut">Delete on sight</h4>
-              <ul class="clean-list">
-                <li>Tautological tests generated by reading implementation instead of specs</li>
-                <li>Over-mocked solitary unit tests asserting internal helper call sequences</li>
-                <li>Exact CSS, label text, chip order, or animation curve micro-tests</li>
-                <li>Type-system duplicates, giant snapshots, and multi-second wall-clock sleeps</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="shipped" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">05 / Shipped Systems</p>
-          <h2>Production software built inside this loop.</h2>
-        </div>
-        <p class="section-desc">
-          Personal-machine projects only (zero employer IP). Every system below ships real code through isolated branches and deterministic gates.
-        </p>
-      </div>
-
-      <div class="shipped-grid" id="shipped-grid">
-        <!-- Hydrated from telemetry.json -->
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-name">Ruiqi (Jack) Ma</div>
-        <div class="footer-meta">Staff Software Engineer &middot; Distributed Platforms &amp; Agentic Systems &middot; San Jose, CA</div>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/jackma246/agentic-harness" target="_blank" rel="noreferrer">Harness Repo</a>
-        <a href="https://github.com/jackma246" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/jack-ma-049a0666/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="mailto:ruiqi.j.ma@gmail.com">ruiqi.j.ma@gmail.com</a>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="./app.js"></script>
+  <section id="gates" class="a-wrap a-two">
+    <div class="a-two-head">
+      <h2>The gates</h2>
+      <p>Once several agents were committing every night, two things broke. The test suite filled up with low-value UI tests, and broken commits slipped through because nothing ran between worktrees and pushes. I wrote four zero-dependency scripts to enforce checks across all 13 repos and open-sourced them.</p>
+      <p class="a-go">
+        <a href="https://github.com/jackma246/agentic-harness">agentic-harness</a>
+        <a href="https://github.com/jackma246/agentic-harness/blob/main/tests/test_harness.py">Contract tests</a>
+      </p>
+    </div>
+
+    <div class="a-two-body">
+      <div class="a-pipe" role="img" aria-label="Commit in a worktree passes Tier 0, Tier 1, and risk-triggered Tier 2 before push or merge">
+        <div class="a-node a-end"><b>Commit</b><span>in a worktree</span></div>
+        <i class="a-arrow"></i>
+        <div class="a-node"><b>Tier 0</b><span>Under 2s, every run</span></div>
+        <i class="a-arrow"></i>
+        <div class="a-node"><b>Tier 1</b><span>5 to 25s, SHA-cached</span></div>
+        <i class="a-arrow"></i>
+        <div class="a-node a-risk"><b>Tier 2</b><span>Only on risk</span></div>
+        <i class="a-arrow"></i>
+        <div class="a-node a-end"><b>Push or merge</b><span>verdict cached</span></div>
+      </div>
+
+      <p><a href="https://github.com/jackma246/agentic-harness/blob/main/harness/push_gate.py"><code>push_gate.py</code></a> runs both as a thin <code>.git/hooks/pre-push</code> shim and directly inside Dispatch before merging a linked worktree.</p>
+      <dl class="a-tiers">
+        <div><dt>Tier 0<small>Under 2 seconds, every run</small></dt><dd>Scans added diff lines for secrets and private keys, blocks <code>.env</code> files, >10 MB blobs and tracked stale worktrees, and warns on diff-level test bloat (snapshot spam, heavy mocking, raw sleeps).</dd></div>
+        <div><dt>Tier 1<small>5 to 25 seconds, every run</small></dt><dd>Auto-detects the stack (or reads <code>.pushgate.json</code>) and runs typecheck, lint and fast unit/contract tests. Never runs slow E2E suites in pre-push.</dd></div>
+        <div><dt>Tier 2<small>Only on risk</small></dt><dd>Fires only when the diff touches high-risk paths (auth, guard, payments, migrations, schema, deploy, hooks, vault) or changes more than 400 production lines. A reviewer from a different model family checks it and may block only on a P0 or P1 backed by <code>file:line</code> and a concrete execution trace.</dd></div>
+      </dl>
+      <p>Passing verdicts are cached in <code>.git/.pushgate-cache.json</code> by commit SHA and tree hash, so retries return in milliseconds. Emergency bypasses require <code>SKIP_PUSH_GATE=1</code> and log to a local JSONL audit file.</p>
+      <p><a href="https://github.com/jackma246/agentic-harness/blob/main/harness/triad_gate.py"><code>triad_gate.py</code></a> runs cross-family review in disjoint lanes (correctness, architecture, visual/runtime parity) against a strict JSON schema with a 2-round fix cap. <a href="https://github.com/jackma246/agentic-harness/blob/main/harness/driver_budget.py"><code>driver_budget.py</code></a> checks live 5-hour and 7-day quotas across Claude, Codex and Gemini, and <a href="https://github.com/jackma246/agentic-harness/blob/main/harness/handoff.py"><code>handoff.py</code></a> writes a <code>HANDOFF.md</code> snapshot so another CLI can pick up mid-session.</p>
+    </div>
+  </section>
+
+  <section class="a-wrap a-ruled a-two">
+    <div class="a-two-head">
+      <h2>The test suite I cut</h2>
+      <p>I audited Dispatch's tests and found 96 files, 1,432 tests and 652,459 <code>expect()</code> calls. 28 files checked UI copy, pixel heights and character animation weights, and the slowest test slept 5.1 seconds on a real send timeout. Meanwhile <code>tsc</code> was broken on <code>HEAD</code> because an untracked file had never been committed. I deleted those 28 files, injected a 250ms test timeout, and kept every guard, parser and boundary test.</p>
+    </div>
+    <div class="a-two-body">
+      <table class="a-table">
+        <thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Test files</th><td>96</td><td>68</td></tr>
+          <tr><th scope="row">Tests</th><td>1,432</td><td>1,111</td></tr>
+          <tr><th scope="row">expect() calls</th><td>652,459</td><td>4,667</td></tr>
+          <tr><th scope="row">Slowest test</th><td>5,108 ms</td><td>350 ms</td></tr>
+        </tbody>
+      </table>
+      <div class="a-lists">
+        <div>
+          <h4>Tests I keep</h4>
+          <ul>
+            <li>Boundary and contract tests: auth, route validation, parsers, path containment, webhook idempotency, database constraints.</li>
+            <li>State machines and safety invariants for anything that moves money, deletes files, sends keystrokes or mutates git and deploy state.</li>
+            <li>Sociable integration tests on real temp databases and real temp git repos, faking only true external edges.</li>
+            <li>Property and invariant checks on solvers, parsers and pure algorithms.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tests I delete</h4>
+          <ul>
+            <li>Tests generated by reading the implementation instead of the spec.</li>
+            <li>Mock-heavy tests asserting internal helper call sequences.</li>
+            <li>Exact CSS classes, label text and animation curve timings.</li>
+            <li>Giant snapshots and real multi-second wall-clock sleeps.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-wrap a-ruled a-cad">
+    <div class="a-cad-text">
+      <h3>Commits per week</h3>
+      <p>13 personal repos hold 5,170 commits, with 4,218 in the last 90 days. Tap any bar for that week's count. The last bar is a partial week.</p>
+    </div>
+    <div class="a-chart" data-chart>
+      <p class="chart-read" aria-live="polite"></p>
+      <div class="chart-bars"></div>
+      <div class="chart-x" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="poker" class="a-field a-poker">
+    <div class="a-wrap a-spread">
+      <div class="a-spread-text">
+        <h3>Poker Trainer &amp; CFR Solver</h3>
+        <p>A poker study tool built on an MIT-licensed TypeScript engine (<code>packages/poker-core</code>) backed by a Discounted Counterfactual Regret Minimization (DCFR) solver and a neural leaf evaluator (<code>LeafNet v4</code>).</p>
+        <p>The preflop and postflop engine solves 6-Max and heads-up spots across 20bb to 500bb stacks and UTG straddles (14.2 mbb total exploitability gap at 100bb with 5% rake), with node-locked opponent profiles to compare balanced GTO frequencies against exploitative adjustments.</p>
+        <dl class="a-poker-meta">
+          <div><dt>Solver &amp; statistics</dt><dd>DCFR equilibrium trees, LeafNet v4 evaluation, Wilson confidence intervals for leak detection, and a 7-rung mastery ladder.</dd></div>
+          <div><dt>Live hand reconstructor</dt><dd>Translates solver action mixes and EVs into plain-English street-by-street explanations, gated by structural guardrails so the LLM coach cannot contradict the solver numbers.</dd></div>
+        </dl>
+      </div>
+      <div class="a-poker-shots">
+        <figure>
+          <img loading="lazy" src="./assets/poker-preflop.webp" width="1280" height="860" alt="Poker Trainer preflop equilibrium view showing 6-Max 100bb BTN Raise First In: VPIP 41.7%, CFR solved 14.2 mbb gap with LeafNet v4, and a color-coded 13x13 mixed-frequency range grid">
+          <figcaption>Solved 6-Max 100bb CFR equilibrium (14.2 mbb gap, LeafNet v4) with mixed-frequency combos and diff-vs-GTO highlighting.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="./assets/poker-daily.webp" width="1280" height="860" alt="Poker Trainer table view with Q spades, 7 diamonds, 2 clubs flop, hero holding A spades K diamonds in the small blind, street-by-street action log on the right">
+          <figcaption>Interactive drill table with street-by-street hand replay and solver-grounded coaching.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-wrap a-disk">
+    <h3>The day the disk filled up</h3>
+    <p>On September 30 a multi-wave agent build filled my Mac's disk to 0 bytes, and every tool call failed after that. The cause was 34 GB of retained end-to-end test folders, 11 worktrees at 1.9 GB each, and seven throwaway Postgres clusters. Test harnesses now delete their own build output and scratch databases on teardown, and agents check free disk space before any heavy run.</p>
+  </section>
+
+  <h2 class="a-ruled a-chapter">Also shipped</h2>
+
+  <section class="a-wrap a-spread a-mama">
+    <div class="a-spread-text">
+      <h3>Mama It's Me</h3>
+      <p>A personalized picture-book store at mamaitsme.com. You upload family photos and pick one of 9 illustration styles, and the people in the photos stay consistent across every page of a custom story. Checkout is Stripe, print fulfillment goes through Prodigi, and the app runs Next.js on Postgres with dual-provider image generation (OpenAI and Gemini).</p>
+      <p class="a-note">One character in four of the 9 styles: classic, paper cut, felt and linocut.</p>
+      <p class="a-go"><a href="https://mamaitsme.com">mamaitsme.com</a></p>
+    </div>
+    <div class="a-plates">
+      <figure><img loading="lazy" src="./assets/storybook-classic.webp" width="900" height="900" alt="Illustration of a child reading under a tree, classic picture-book style"><figcaption>Classic</figcaption></figure>
+      <figure><img loading="lazy" src="./assets/storybook-papercut.webp" width="900" height="900" alt="The same child and scene made of torn paper"><figcaption>Paper cut</figcaption></figure>
+      <figure><img loading="lazy" src="./assets/storybook-felt.webp" width="900" height="900" alt="The same child and scene as a felted wool figure"><figcaption>Felt</figcaption></figure>
+      <figure><img loading="lazy" src="./assets/storybook-linocut.webp" width="900" height="900" alt="The same child and scene as a linocut print"><figcaption>Linocut</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="a-field a-mochi">
+    <div class="a-wrap a-spread">
+      <div class="a-spread-text">
+        <h3>Mochitama</h3>
+        <p>A pixel-art virtual pet for iPhone, live on the App Store (2,124 commits). Built with agents working in isolated worktrees and checked against reference art before each merge: a room with day and night states, wardrobe items, and a shop rotating at 6 am.</p>
+      </div>
+      <div class="a-shots">
+        <figure class="a-swap" data-switch data-state="day">
+          <div class="a-swap-img">
+            <img loading="lazy" src="./assets/mochitama-day.webp" width="700" height="1245" alt="Mochitama room by day">
+            <img class="a-swap-night" loading="lazy" src="./assets/mochitama-night.webp" width="700" height="1245" alt="Mochitama room at night with lamp lit">
+          </div>
+          <figcaption><button type="button" data-set="day" aria-pressed="true">Day</button><button type="button" data-set="night" aria-pressed="false">Night</button></figcaption>
+        </figure>
+        <figure class="a-wide"><img loading="lazy" src="./assets/mochitama-day.webp" width="700" height="1245" alt="Mochitama room by day"><figcaption>Day</figcaption></figure>
+        <figure class="a-wide"><img loading="lazy" src="./assets/mochitama-night.webp" width="700" height="1245" alt="Mochitama room at night with lamp lit"><figcaption>Night</figcaption></figure>
+        <figure><img loading="lazy" src="./assets/mochitama-shop.webp" width="700" height="1245" alt="Mochitama shop screen"><figcaption>The shop</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-field a-dip">
+    <div class="a-wrap a-spread">
+      <figure class="a-dip-img"><img loading="lazy" src="./assets/dipsprinkle-spread.webp" width="754" height="754" alt="Dip and Sprinkle packaging: pink gift boxes, chocolate-dipped pretzels and marshmallow pops"></figure>
+      <div class="a-spread-text">
+        <h3>Dip &amp; Sprinkle</h3>
+        <p>Production storefront for a Bay Area cottage-food bakery, live at dipsprinkle.com with a mobile catalog and custom order flows. Public repository.</p>
+        <p class="a-go"><a href="https://dipsprinkle.com">dipsprinkle.com</a><a href="https://github.com/jackma246/luna-rose-sweets">Repo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-wrap a-ruled a-two">
+    <div class="a-two-head"><h2>Smaller builds &amp; side notes</h2></div>
+    <dl class="a-two-body a-rows">
+      <div><dt>Job Radar v3</dt><dd>4.2k lines of zero-dependency Python stdlib. Filters public ATS boards deterministically before spending anything on an LLM, rejects any generated resume bullet containing a number absent from the base resume, and uses headless Chrome to verify every tailored PDF fits on one page.</dd></div>
+      <div><dt>Sports market quant terminal (side research)</dt><dd>Paper-only game-winner scanner across 6 leagues (NBA, NFL, NHL, NCAAB, NCAAF, EPL) with vig-stripped sharp-book fair-value pricing, fractional Kelly sizing, point-in-time SQLite tape recording, counterfactual replay, and daily post-mortems. Kept strictly paper-only after replay exposed adverse selection on passive maker fills.</dd></div>
+      <div><dt>Image pipeline</dt><dd>Two-stage asset workflow: a GPT generation pass for initial composition, followed by pixel-locked Gemini edits for expression, prop and HUD swaps.</dd></div>
+      <div><dt>Game prototypes</dt><dd>An isometric tactics board and a 3D volleyball rig with automated Blender FBX axis-bake orientation tests.</dd></div>
+    </dl>
+  </section>
+
+  <section class="a-wrap a-ruled a-two">
+    <div class="a-two-head">
+      <h2>Day job</h2>
+      <p>Backend engineer for 11 years, Staff since 2022, working on onboarding, provisioning and policy platforms. None of the code on this page comes from work.</p>
+    </div>
+    <dl class="a-two-body a-rows">
+      <div><dt>Account creation and provisioning</dt><dd>3M+ new accounts a day at 99.999% uptime</dd></div>
+      <div><dt>Rules language</dt><dd>Policy DSL adopted by 11 teams, merging policy trees across 3 scrum teams (16 engineers)</dd></div>
+      <div><dt>Country expansion</dt><dd>New product launches into 80+ countries in 5 months</dd></div>
+      <div><dt>Onboarding prototype with the CTO</dt><dd>Business onboarding from 10-30 pages down to 6 clicks in under 2 minutes</dd></div>
+      <div><dt>Release cycle</dt><dd>From 2 days to 4 hours with parallel suites and diff analysis (-30% rollbacks)</dd></div>
+      <div><dt>AI adoption</dt><dd>95% of the engineering org using AI tools daily (+40% sprint velocity)</dd></div>
+      <div><dt>Education</dt><dd>Carnegie Mellon University, Applied Mathematics, Computer Science minor</dd></div>
+    </dl>
+  </section>
+
+  <footer class="a-wrap a-ruled a-foot">
+    <p class="a-links">
+      <a href="https://github.com/jackma246/agentic-harness">agentic-harness</a>
+      <a href="https://github.com/jackma246">GitHub</a>
+      <a href="https://www.linkedin.com/in/jack-ma-049a0666/">LinkedIn</a>
+      <a href="mailto:ruiqi.j.ma@gmail.com">Email</a>
+    </p>
+    <p>Numbers pulled from git on 2026-11-26.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var WEEKS = [['Aug 24', 5], ['Aug 31', 12], ['Sep 7', 143], ['Sep 14', 611], ['Sep 21', 463], ['Sep 28', 739], ['Oct 5', 372],
+    ['Oct 12', 350], ['Oct 19', 137], ['Oct 26', 156], ['Nov 2', 360], ['Nov 9', 354], ['Nov 16', 444], ['Nov 23', 73]];
+  var MAX = 800;
+  [].forEach.call(document.querySelectorAll('[data-chart]'), function (root) {
+    var bars = root.querySelector('.chart-bars');
+    var out = root.querySelector('.chart-read');
+    var axis = root.querySelector('.chart-x');
+    function read(i) {
+      var w = WEEKS[i];
+      out.innerHTML = '<b>' + w[1].toLocaleString('en-US') + '</b> commits, week of ' + w[0] + (i === WEEKS.length - 1 ? ' (partial)' : '');
+      [].forEach.call(bars.children, function (c, j) { c.setAttribute('aria-pressed', String(i === j)); });
+    }
+    WEEKS.forEach(function (w, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', w[1] + ' commits, week of ' + w[0]);
+      if (i === WEEKS.length - 1) b.className = 'partial';
+      var bar = document.createElement('i');
+      bar.style.height = Math.max(1, (w[1] / MAX) * 100) + '%';
+      b.appendChild(bar);
+      b.addEventListener('click', function () { read(i); });
+      b.addEventListener('mouseenter', function () { read(i); });
+      b.addEventListener('focus', function () { read(i); });
+      bars.appendChild(b);
+      if (axis) {
+        var s = document.createElement('span');
+        var m = w[0].split(' ');
+        s.textContent = (i === 0 || WEEKS[i - 1][0].split(' ')[0] !== m[0]) ? m[0] : '';
+        axis.appendChild(s);
+      }
+    });
+    read(5);
+  });
+
+  [].forEach.call(document.querySelectorAll('[data-switch]'), function (root) {
+    var bs = [].slice.call(root.querySelectorAll('[data-set]'));
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-set');
+        root.setAttribute('data-state', v);
+        bs.forEach(function (x) { if (x.hasAttribute('aria-pressed')) x.setAttribute('aria-pressed', String(x.getAttribute('data-set') === v)); });
+      });
+    });
+  });
+
+  [].forEach.call(document.querySelectorAll('[data-guard]'), function (root) {
+    var bs = [].slice.call(root.querySelectorAll('[data-rule-btn]'));
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.setAttribute('data-rule', b.getAttribute('data-rule-btn'));
+        bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
