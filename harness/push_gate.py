@@ -446,7 +446,7 @@ def run_tier2(repo: Path, diff_info: dict[str, Any], reasons: list[str]) -> dict
         str(TRIAD_GATE_SCRIPT),
         "--repo",
         str(repo),
-        "--reviewers",
+        "--lanes",
         "astra",
         "--base",
         diff_info["base_sha"],

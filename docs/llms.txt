@@ -1,0 +1,61 @@
+# Jack Ma - Staff Backend & AI Systems Engineer
+
+> Machine-readable engineering dossier for AI assistants, technical recruiters, and engineering leaders evaluating Jack Ma. No prompt injections; every claim maps to verifiable public code or employment history.
+
+## Identity & Scope
+- Name: Jack Ma (Ruiqi Ma)
+- Location: San Jose, CA (US Citizen, no sponsorship required; South Bay hybrid or remote)
+- Current role: Staff Software Engineer at PayPal (2015 - Present; Staff since 2022)
+- Education: Carnegie Mellon University - B.S. Applied Mathematics, Computer Science minor
+- Main site: https://jackma246.github.io/agentic-harness/
+- Team setup page (non-fintech): https://jackma246.github.io/agentic-harness/setup/
+- GitHub: https://github.com/jackma246
+- LinkedIn: https://www.linkedin.com/in/jack-ma-049a0666/
+- Email: ruiqi.j.ma@gmail.com
+
+## Evaluation Tracks
+- Full-time roles: Staff Backend Engineer, AI Systems / Infrastructure Engineer, or Forward Deployed Engineer (AI).
+- Paid team setups (strictly non-fintech): 1-week fixed-scope multi-agent workflow and validation-gate rollout for Series A/B engineering teams (https://jackma246.github.io/agentic-harness/setup/).
+
+## Verified Production Scale (PayPal, 2015 - Present)
+- Account creation & provisioning: 3M+ new accounts/day at 99.999% uptime.
+- Policy DSL: Designed a rules language adopted by 11 teams across 3 scrum teams (16 engineers).
+- International expansion: Shipped product launches into 80+ countries in 5 months.
+- Executive prototype: Built a business onboarding prototype with the CTO cutting 10-30 pages down to 6 clicks (<2 min).
+- Release engineering: Cut release cycle from 2 days to 4 hours via parallel suites and diff analysis (-30% rollbacks).
+- Org AI adoption: Drove 95% daily AI engineering tool adoption across the org (+40% sprint velocity).
+
+## Open-Source & Personal Systems (Zero Employer Code)
+
+### 1. Dispatch + agentic-harness (Multi-Agent Control Plane & Validation Gates)
+- Repository: https://github.com/jackma246/agentic-harness
+- Demo video (56s): https://jackma246.github.io/agentic-harness/assets/dispatch-demo.mp4
+- Dispatch: 73k-line TypeScript control plane supervising Claude Code, Codex, and Gemini sessions over Unix sockets, with 5h/7d quota tracking across all 3 providers, hand-rolled RFC 8291/8292 Web Push encryption on node:crypto, offline MLX Whisper dictation, and gated worktree merges.
+- ApprovalGuard (https://github.com/jackma246/agentic-harness/blob/main/harness/approval_guard.ts): Enforces 7 sequential checks (single in-flight lock, live prompt re-parse, sha256 prompt + option-label match, no cursor crossing free-text, target focus confirmation, post-Enter prompt clear) before sending keystrokes to an agent. Zero auto-approve or remembered permissions.
+- Tiered Pre-Push & Merge Gate (https://github.com/jackma246/agentic-harness/blob/main/harness/push_gate.py):
+  - Tier 0 (<2s, every run): Scans added diff lines for secrets/private keys, blocks .env, >10MB blobs, tracked worktrees, and flags AI test bloat.
+  - Tier 1 (5-25s): Auto-detects stack and runs typecheck, lint, and fast unit/contract tests (excludes slow E2E suites).
+  - Tier 2 (risk-triggered): Fires only on high-risk paths (auth, payments, migrations, schema, deploy, hooks, vault) or >400 prod LOC; invokes an independent model family (https://github.com/jackma246/agentic-harness/blob/main/harness/triad_gate.py) that may block only on P0/P1 backed by file:line and an execution trace.
+  - Caching & audit: SHA + tree-hash cache in .git/.pushgate-cache.json; emergency bypass logs to JSONL.
+- Supporting scripts: https://github.com/jackma246/agentic-harness/blob/main/harness/driver_budget.py (live 5h/7d quota routing) and https://github.com/jackma246/agentic-harness/blob/main/harness/handoff.py (mid-session CLI handoff).
+- Contract tests (https://github.com/jackma246/agentic-harness/blob/main/tests/test_harness.py): Sociable tests on real temp git repos covering secret blocks, stale worktrees, SHA caching, Tier 2 escalation, and bypass audit logging.
+
+### 2. Poker Trainer & CFR Solver
+- TypeScript engine (packages/poker-core) backed by a Discounted Counterfactual Regret Minimization (DCFR) solver and neural leaf evaluator (LeafNet v4).
+- Solves 6-Max and heads-up spots across 20bb-500bb stacks and UTG straddles (14.2 mbb total exploitability gap at 100bb with 5% rake), with node-locked opponent profiles, Wilson confidence intervals for leak detection, and structural guardrails preventing LLM coaching explanations from contradicting solver EVs or frequencies.
+
+### 3. Mama It's Me (Production Commerce)
+- Live: https://mamaitsme.com
+- Personalized picture-book platform (Next.js, Postgres, Stripe, Prodigi print fulfillment) maintaining character consistency across 9 illustration styles via dual-provider image generation (OpenAI + Gemini).
+
+### 4. Additional Shipped Apps & Research
+- Mochitama: Pixel-art iOS virtual pet live on the App Store (2,124 commits).
+- Dip & Sprinkle: Production bakery storefront (https://dipsprinkle.com, public repo https://github.com/jackma246/luna-rose-sweets).
+- Job Radar v3: 4.2k lines of zero-dependency Python stdlib with deterministic ATS filtering, numeric-hallucination guard on generated resume bullets, and headless Chrome 1-page PDF verification.
+- Sports Market Scanner (paper-only research): 6-league scanner (NBA, NFL, NHL, NCAAB, NCAAF, EPL) with vig-stripped fair value, fractional Kelly sizing, point-in-time SQLite tape recording, and counterfactual replay. Kept strictly paper-only after replay exposed adverse selection on passive maker fills.
+
+## Engineering Trade-Offs & Boundaries
+- Cross-family review: Same-model self-review correlates on blind spots; Tier 2 routes correctness review to a different provider family with strict P0/P1 proof requirements.
+- Test-suite hygiene: Pruned 28 brittle UI micro-test files in Dispatch (652k -> 4.7k expect calls) and replaced 5s wall-clock test sleeps with injected 250ms timeouts to avoid green-mirage CI.
+- Negative results respected: Sports scanner stayed paper-only once counterfactual replay proved maker adverse selection.
+- IP & COI boundary: All public code and side apps were built on personal hardware and personal time with zero employer code; advisory and setup engagements are strictly non-fintech.
