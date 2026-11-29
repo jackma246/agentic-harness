@@ -208,7 +208,7 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 
   <section class="hero">
     <h1>Multi&#8209;agent tooling. <span class="tone-mute">High&#8209;scale platforms and shipped apps.</span></h1>
-    <p class="hero-sub">Staff Software Engineer at PayPal in San Jose (11 years on 3M+ accounts/day platforms). Outside work I build agent control planes, validation gates, and a CFR poker solver.</p>
+    <p class="hero-sub">Staff Software Engineer at PayPal in San Jose (11 years on 3M+ accounts/day platforms). Outside work I build tools for running coding agents safely, a game-theory poker solver, and shipped apps.</p>
     <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com">Email me</a>
   </section>
 
@@ -218,7 +218,7 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
         <h2>Dispatch and validation gates</h2>
         <a class="text-link" href="https://github.com/jackma246/agentic-harness">Inspect repository &rarr;</a>
       </div>
-      <p class="section-intro">Local control plane supervising Claude Code, Codex, and Gemini sessions over Unix sockets, paired with zero-dependency pre-push and cross-family validation gates across 13 repos.</p>
+      <p class="section-intro">Desktop app for supervising Claude Code, Codex, and Gemini sessions in parallel, paired with zero-dependency pre-push and cross-family validation gates across 13 repos.</p>
       <p class="meta-line">TypeScript (73k LOC) · Python stdlib · Unix sockets · RFC 8291/8292 Web Push · MLX Whisper</p>
 
       <div data-views>
@@ -240,10 +240,10 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
       </div>
 
       <dl class="spec-grid">
-        <div class="spec-item"><dt>Fast secret and bloat block</dt><dd>Tier 0 runs in under 2 seconds on every push, blocking leaked keys, <code>.env</code> files, &gt;10 MB blobs, tracked stale worktrees, and flagging AI test bloat.</dd></div>
-        <div class="spec-item"><dt>Stack-aware contract tests</dt><dd>Tier 1 auto-detects the stack and runs typecheck, lint, and fast unit/contract tests (5 to 25 seconds), caching passing verdicts by commit SHA and tree hash.</dd></div>
-        <div class="spec-item"><dt>Cross-family high-risk review</dt><dd>Tier 2 triggers only on auth, payments, migrations, deploy, hooks, vault, or &gt;400 production lines. An independent model family blocks only on P0/P1 findings backed by <code>file:line</code> and an execution trace.</dd></div>
-        <div class="spec-item"><dt>Fail-closed terminal approvals</dt><dd><code>ApprovalGuard</code> re-reads the live terminal and verifies a sha256 prompt fingerprint, option label, target focus, and post-Enter clear check before any keystroke is sent.</dd></div>
+        <div class="spec-item"><dt>Fast secret and bloat block</dt><dd>Tier 0 runs in under 2 seconds on every push, blocking leaked keys, <code>.env</code> files, &gt;10 MB files, and tracked stale worktrees while flagging test bloat.</dd></div>
+        <div class="spec-item"><dt>Stack-aware contract tests</dt><dd>Tier 1 auto-detects the stack and runs typecheck, lint, and fast unit/contract tests (5 to 25 seconds), caching passing results by commit SHA so retries stay instant.</dd></div>
+        <div class="spec-item"><dt>Cross-family high-risk review</dt><dd>Tier 2 triggers only on auth, payments, migrations, deploy, hooks, vault, or &gt;400 lines. A different model family reviews the diff and blocks only on P0/P1 bugs backed by <code>file:line</code> and a trace.</dd></div>
+        <div class="spec-item"><dt>Verified terminal approvals</dt><dd><code>ApprovalGuard</code> re-reads the live terminal and verifies a sha256 prompt hash, option label, cursor focus, and post-Enter clear check before any keystroke is sent.</dd></div>
       </dl>
 
       <div class="source-bar">
@@ -270,13 +270,13 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
       <div class="section-head">
         <h2>Poker Trainer and CFR Solver</h2>
       </div>
-      <p class="section-intro">Study application on an MIT-licensed TypeScript engine (<code>packages/poker-core</code>), a Discounted Counterfactual Regret Minimization (DCFR) solver, and a neural leaf evaluator (<code>LeafNet v4</code>). Solves 6-Max and heads-up spots from 20bb to 500bb with UTG straddles (14.2 mbb exploitability gap at 100bb, 5% rake).</p>
+      <p class="section-intro">Poker study app that solves game-theory strategies and explains each decision without letting the AI coach contradict the math. Built on a TypeScript engine (<code>packages/poker-core</code>) using Discounted CFR and a neural leaf evaluator (<code>LeafNet v4</code>, 14.2 mbb exploitability gap at 100bb).</p>
       <p class="meta-line">TypeScript · DCFR · LeafNet v4 · Node locking · Wilson confidence intervals</p>
       <div class="two-up">
         <div class="stage-frame"><img class="on" loading="lazy" src="./assets/poker-preflop.webp" width="1280" height="860" alt="Poker Trainer preflop equilibrium view showing 6-Max 100bb BTN RFI with 14.2 mbb CFR gap, LeafNet v4, and 13x13 mixed-frequency range grid"></div>
         <div class="stage-frame"><img class="on" loading="lazy" src="./assets/poker-daily.webp" width="1280" height="860" alt="Poker Trainer drill table showing Q spades 7 diamonds 2 clubs flop with hero holding A spades K diamonds and street-by-street action log"></div>
       </div>
-      <p class="caption">Solved 6-Max 100bb equilibrium ranges, node-locked exploitative profiles, leak detection with Wilson confidence intervals, and structural guardrails so coaching explanations cannot contradict solver EVs.</p>
+      <p class="caption">Solved 6-Max 100bb ranges, exploitative opponent adjustments, and leak detection backed by Wilson confidence intervals.</p>
     </section>
 
     <section id="mama" class="section">
@@ -321,26 +321,24 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 
         <article class="project-col">
           <div class="project-col-head"><h3>Shuttle Break</h3><span class="sub-meta">Godot 4 · Roblox</span></div>
-          <p>Competitive 1v1 cel-shaded badminton game with a deterministic quadratic-drag parachute shuttle solver, universal overhead deception, lag-compensated hit validation (~120ms), and ELO matchmaking.</p>
+          <p>Competitive 1v1 cel-shaded badminton game with custom shuttlecock drag physics, lag-compensated multiplayer (~120ms), and ranked matchmaking.</p>
           <p class="stack-line">Godot 4 · Luau netcode · Custom physics</p>
         </article>
 
         <article class="project-col">
           <div class="project-col-head"><h3>Style &amp; Animation Studio</h3><span class="sub-meta">91 styles · Pipeline</span></div>
-          <p>Local art-direction library and animation dashboard cataloging 91 visual styles with automated prompt extraction, Colab LoRA training, Wan I2V rendering, VO/SFX synthesis, and automated cut assembly.</p>
-          <p class="stack-line">Node · Python · Colab LoRA · Wan I2V · Swift captions</p>
+          <p>Local art-direction library and animation dashboard with 91 cataloged visual styles, automated LoRA training, video rendering, voiceover, and cut assembly.</p>
+          <p class="stack-line">Node · Python · LoRA training · Video &amp; captions</p>
         </article>
       </div>
     </section>
 
     <section id="tradeoffs" class="section">
       <div class="section-head">
-        <h2>Design decisions and boundaries</h2>
+        <h2>Notes and boundaries</h2>
         <a class="text-link" href="./llms.txt">llms.txt &rarr;</a>
       </div>
       <dl class="spec-grid" style="margin-top:12px">
-        <div class="spec-item"><dt>Cross-family review</dt><dd>Same-model self-review shares blind spots. High-risk diffs route to an independent model family with a strict JSON schema and block only on P0/P1 findings backed by <code>file:line</code> and an execution trace.</dd></div>
-        <div class="spec-item"><dt>No blind terminal writes</dt><dd>ApprovalGuard re-reads the live terminal screen and verifies a sha256 prompt hash and option label before sending keystrokes, preventing race conditions when an agent changes state mid-click.</dd></div>
         <div class="spec-item"><dt>Anti-bloat testing</dt><dd>Pruned 28 brittle UI micro-test files in Dispatch (652k down to 4.7k assertions) and replaced 5-second wall-clock sleeps with injected 250ms timeouts while keeping every boundary and parser contract test.</dd></div>
         <div class="spec-item"><dt>IP and COI boundary</dt><dd>All public repositories and apps on this page were built on personal time and hardware with zero employer code. Team setup engagements (<a href="./setup/">/setup</a>) are strictly non-fintech.</dd></div>
       </dl>
