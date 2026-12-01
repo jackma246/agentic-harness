@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<title>Jack Ma - Multi-Agent Engineering &amp; Validation Gate Setup</title>
-<meta name="description" content="Fixed-scope 1-week setup for Series A/B non-fintech engineering teams: zero-dependency pre-push and CI validation gates, repo agent contracts, and live engineering handoff.">
+<title>Jack Ma - Multi-Agent Validation Gate Setup</title>
+<meta name="description" content="Fixed-scope 1-week setup starting at $10,000 for Series A/B non-fintech engineering teams: zero-dependency pre-push gates, cross-family risk review, agent repo contracts, and live handoff.">
 <link rel="alternate" type="text/markdown" title="LLM-readable engineering dossier" href="../llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Multi-Agent Coding. Without Shipping Broken PRs.">
-<meta property="og:description" content="Fixed-scope 1-week setup: zero-dependency pre-push gates, cross-family risk review, repo agent contracts, and team handoff.">
+<meta property="og:description" content="Fixed-scope 1-week setup from $10,000: zero-dependency pre-push gates, cross-family risk review, repo agent contracts, and team handoff.">
 <meta property="og:url" content="https://jackma246.github.io/agentic-harness/setup/">
 <meta property="og:image" content="https://jackma246.github.io/agentic-harness/assets/og-setup.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Multi-Agent Coding. Without Shipping Broken PRs.">
-<meta name="twitter:description" content="Fixed-scope 1-week setup for engineering teams: tiered validation gates, agent contracts, and team handoff.">
+<meta name="twitter:description" content="Fixed-scope 1-week setup from $10,000 for engineering teams: tiered validation gates, agent contracts, and team handoff.">
 <meta name="twitter:image" content="https://jackma246.github.io/agentic-harness/assets/og-setup.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,20 +31,26 @@
     "email": "mailto:ruiqi.j.ma@gmail.com"
   },
   "areaServed": "US / Remote",
-  "description": "Fixed-scope 1-week engagement for non-fintech Series A/B engineering teams installing zero-dependency tiered pre-push validation gates, cross-family high-risk diff review, standing agent repo contracts, and a live team operating playbook."
+  "offers": {
+    "@type": "Offer",
+    "price": "10000",
+    "priceCurrency": "USD"
+  },
+  "description": "Fixed-scope 1-week engagement starting at $10,000 for non-fintech Series A/B engineering teams installing zero-dependency tiered pre-push validation gates, cross-family high-risk diff review, standing agent repo contracts, and a live team operating playbook."
 }
 </script>
 <style>
 :root{
   --bg:#f5f5f7;
+  --surface:#ffffff;
   --ink:#1d1d1f;
   --mute:#6e6e73;
   --line:#d2d2d7;
   --accent:#0066cc;
   --cta:#0071e3;
   --cta-hover:#0077ed;
-  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",sans-serif;
+  --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",sans-serif;
   --mono:"SF Mono",ui-monospace,Menlo,Monaco,monospace;
   --text-heading:2rem;
   --text-body:1.0625rem;
@@ -52,7 +61,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--text-body);line-height:1.47059;letter-spacing:-0.022em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
+code{font-family:var(--mono);font-size:max(0.875em,13px);color:var(--ink)}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
@@ -62,7 +71,7 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 .nav-links a{white-space:nowrap;transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .nav-links a:hover{color:var(--ink)}
 
-.hero{padding:28px 0 36px}
+.hero{padding:24px 0 40px}
 .hero h1{
   font-family:var(--font-display);
   font-size:clamp(2.25rem,5vw,3.75rem);
@@ -74,6 +83,7 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 }
 .hero h1 .tone-mute{color:var(--mute)}
 .hero-sub{color:var(--mute);max-width:56ch;margin-bottom:20px}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}
 .btn-primary{
   display:inline-flex;align-items:center;justify-content:center;
   padding:11px 22px;border-radius:980px;
@@ -82,12 +92,13 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
   transition:background-color 180ms cubic-bezier(0.22,1,0.36,1);
 }
 .btn-primary:hover{background:var(--cta-hover)}
+.price-note{font-size:var(--text-sm);color:var(--mute);letter-spacing:-0.01em}
 
-.video-stage{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.1);background:#090a0e;box-shadow:0 18px 44px -26px rgba(0,0,0,.25)}
-.video-stage video{width:100%;display:block}
-.video-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#111216;border-top:1px solid #26272e;color:#d2d2d7;font-size:var(--text-sm);letter-spacing:-0.01em}
+.stage-frame{border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.12);background:#0c0e14;box-shadow:0 18px 44px -26px rgba(0,0,0,.28)}
+.stage-frame img{width:100%;display:block}
+.caption{font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute);margin-top:10px;max-width:74ch}
 
-.section{padding:40px 0;border-top:1px solid var(--line)}
+.section{padding:44px 0;border-top:1px solid var(--line)}
 .section h2{font-family:var(--font-display);font-size:var(--text-heading);font-weight:600;letter-spacing:0.004em;line-height:1.125;margin-bottom:10px}
 .section-intro{color:var(--mute);max-width:65ch;margin-bottom:22px}
 
@@ -97,6 +108,16 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 .step h3{font-size:var(--text-body);font-weight:600;color:var(--ink);margin-bottom:6px}
 .step p{color:var(--mute);max-width:46ch}
 
+/* Pricing & scope comparison */
+.tiers{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.tier{background:var(--surface);border-radius:20px;padding:24px;border:1px solid rgba(0,0,0,.08)}
+.tier-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.tier h3{font-size:var(--text-body);font-weight:600;color:var(--ink)}
+.tier-price{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--ink)}
+.tier p{color:var(--mute);margin-bottom:12px}
+.tier ul{list-style:none;border-top:1px solid var(--line)}
+.tier li{padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:var(--text-sm)}
+
 .spec-grid{border-top:1px solid var(--line);margin-top:16px}
 .spec-item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:4px}
 .spec-item dt{font-size:var(--text-body);font-weight:600;color:var(--ink)}
@@ -104,20 +125,25 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 .spec-item dd a{color:var(--accent)}
 .spec-item dd a:hover{text-decoration:underline;text-underline-offset:3px}
 
+.video-stage{margin-top:24px;border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.1);background:#090a0e;box-shadow:0 18px 44px -26px rgba(0,0,0,.25)}
+.video-stage video{width:100%;display:block}
+.video-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#111216;border-top:1px solid #26272e;color:#d2d2d7;font-size:var(--text-sm);letter-spacing:-0.01em}
+
 .close-cta{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .close-cta h3{font-family:var(--font-display);font-size:var(--text-heading);font-weight:600;letter-spacing:0.004em;line-height:1.125;margin-bottom:4px}
 .close-cta p{color:var(--mute)}
 
-.foot{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding:24px 0 44px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute)}
 .foot-links{display:flex;gap:18px;flex-wrap:wrap}
 .foot-links a{transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .foot-links a:hover{color:var(--ink)}
 
 @media(min-width:760px){
   .wrap{padding:0 32px}
-  .hero{padding:44px 0 40px}
-  .section{padding:52px 0}
+  .hero{padding:36px 0 48px}
+  .section{padding:56px 0}
   .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spec-item{grid-template-columns:240px 1fr;gap:24px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -129,10 +155,11 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 <body>
 <div class="wrap">
   <header class="nav">
-    <a class="brand" href="./">Jack Ma</a>
+    <a class="brand" href="../">Jack Ma</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#deliverables">Deliverables</a>
-      <a href="#proof">Proof &amp; scope</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#proof">Proof</a>
       <a href="https://github.com/jackma246/agentic-harness">Harness repo</a>
       <a href="../">Full engineering work</a>
     </nav>
@@ -141,23 +168,21 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
   <section class="hero">
     <h1>Multi&#8209;agent coding. <span class="tone-mute">Without shipping broken PRs.</span></h1>
     <p class="hero-sub">In one week I install zero-dependency pre-push gates, cross-family risk review, and standing agent repo contracts directly into your codebase.</p>
-    <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com?subject=1-Week%20Agentic%20Engineering%20Setup">Email to scope</a>
-
-    <div class="video-stage">
-      <video controls playsinline muted preload="metadata" poster="../assets/dispatch-desktop.webp">
-        <source src="../assets/dispatch-demo.mp4" type="video/mp4">
-      </video>
-      <div class="video-cap">
-        <span>Walkthrough: 16 concurrent agents plus push-gate blocking a secret in 4ms and SHA-caching pass</span>
-        <span>56 seconds</span>
-      </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com?subject=15-Min%20Repo%20Teardown">Book a 15-min repo teardown</a>
+      <span class="price-note">From $10,000 fixed scope · Pilot slots open for first 3 teams</span>
     </div>
+
+    <div class="stage-frame">
+      <img src="../assets/push-gate-terminal.webp" width="1440" height="860" alt="Real push-gate terminal run blocking an env file and AWS key in 4ms at Tier 0, passing Tier 1 tests in 48ms, caching by commit SHA, and escalating high-risk diffs to Tier 2">
+    </div>
+    <p class="caption">Real output from <code>push-gate</code> running across 13 repos: blocks leaked keys and <code>.env</code> files in milliseconds, caches clean runs by commit SHA, and invokes a different model family only on high-risk diffs.</p>
   </section>
 
   <main>
     <section id="deliverables" class="section">
       <h2>What your team owns by Friday</h2>
-      <p class="section-intro">Fixed-scope rollout built on standard Python and Git hooks, with zero vendor lock-in or external SaaS dependencies.</p>
+      <p class="section-intro">Built on standard Python and Git hooks with zero vendor lock-in or external SaaS dependencies.</p>
 
       <div class="steps">
         <div class="step">
@@ -178,21 +203,59 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
       </div>
     </section>
 
+    <section id="pricing" class="section">
+      <h2>Fixed scope and pilot pricing</h2>
+      <p class="section-intro">Opening 3 pilot slots for Series A and B non-fintech engineering teams (5 to 50 engineers) before raising rates.</p>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-head"><h3>1-Week Core Gate Setup</h3><span class="tier-price">$10,000</span></div>
+          <p>Fastest path to stop AI test bloat and bad pushes in your main repo.</p>
+          <ul>
+            <li>Tier 0, Tier 1, and risk-triggered Tier 2 gates on 1-2 repos</li>
+            <li>Standing agent contracts (<code>CLAUDE.md</code> / <code>AGENTS.md</code>)</li>
+            <li>Test-suite bloat audit and cleanup on 2 real tickets</li>
+            <li>60-minute live walkthrough and handoff with your team</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="tier-head"><h3>2-Week Multi-Service Rollout</h3><span class="tier-price">$20,000</span></div>
+          <p>Full harness rollout plus tuning after your engineers ship against it.</p>
+          <ul>
+            <li>Everything in Core across up to 3 core services</li>
+            <li>CI/CD parity, branch protection, and worktree isolation</li>
+            <li>Multi-provider quota routing and mid-session handoffs</li>
+            <li>Week-2 tuning pass based on real team push logs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="proof" class="section">
-      <h2>Built from daily use, not slideware</h2>
+      <h2>Receipts from my own repos</h2>
       <dl class="spec-grid">
-        <div class="spec-item"><dt>Production background</dt><dd>11 years as a backend engineer (Staff since 2022) building 3M+ events/day platforms at 99.999% uptime, plus driving 95% daily AI engineering adoption across an org (+40% sprint velocity).</dd></div>
+        <div class="spec-item"><dt>Production background</dt><dd>11 years as a backend engineer (Staff since 2022) building 3M+ accounts/day platforms at 99.999% uptime, plus driving 95% daily AI engineering adoption across an org (+40% sprint velocity).</dd></div>
+        <div class="spec-item"><dt>Before and after</dt><dd>Pruned 28 brittle UI micro-test files from a 73k-LOC TypeScript repo, cut slowest unit test from 5.1s to 350ms, and enforced under-2-second Tier 0 gates across all 13 repos.</dd></div>
         <div class="spec-item"><dt>Inspectable open source</dt><dd>Read <a href="https://github.com/jackma246/agentic-harness/blob/main/harness/push_gate.py">push_gate.py</a>, <a href="https://github.com/jackma246/agentic-harness/blob/main/harness/triad_gate.py">triad_gate.py</a>, <a href="https://github.com/jackma246/agentic-harness/blob/main/harness/approval_guard.ts">approval_guard.ts</a>, and <a href="https://github.com/jackma246/agentic-harness/blob/main/tests/test_harness.py">contract tests</a> directly on GitHub before we talk.</dd></div>
-        <div class="spec-item"><dt>Best fit</dt><dd>Series A and B engineering teams (5 to 50 engineers) adopting Claude Code, Codex, or Gemini who want higher PR throughput without test-suite decay or secret leaks.</dd></div>
         <div class="spec-item"><dt>Scope boundary</dt><dd>Strictly non-fintech and non-payments teams. Short fixed-scope setups or targeted technical advisory.</dd></div>
       </dl>
 
+      <div class="video-stage">
+        <video controls playsinline muted preload="metadata" poster="../assets/dispatch-desktop.webp">
+          <source src="../assets/dispatch-demo.mp4" type="video/mp4">
+        </video>
+        <div class="video-cap">
+          <span>Full 56-second walkthrough: multi-agent workflow plus live push-gate block and pass</span>
+          <span>56 seconds</span>
+        </div>
+      </div>
+
       <div class="close-cta">
         <div>
-          <h3>Want this wired into your repos?</h3>
-          <p>Send a 3-line note with your stack, team size, and main bottleneck.</p>
+          <h3>Start with a free 15-min repo teardown</h3>
+          <p>Email your stack, team size, and main PR or test bottleneck.</p>
         </div>
-        <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com?subject=1-Week%20Agentic%20Engineering%20Setup">Email ruiqi.j.ma@gmail.com</a>
+        <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com?subject=15-Min%20Repo%20Teardown">ruiqi.j.ma@gmail.com</a>
       </div>
     </section>
   </main>

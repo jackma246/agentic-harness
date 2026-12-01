@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<title>Jack Ma - Staff Backend &amp; AI Systems Engineer</title>
+<title>Jack Ma - Staff Backend Engineer at PayPal</title>
 <meta name="description" content="Staff Software Engineer at PayPal (11 years, 3M+ accounts/day at 99.999%). Multi-agent control plane (Dispatch), open-source pre-push and cross-family validation gates, CFR poker solver, and shipped apps.">
 <link rel="alternate" type="text/markdown" title="LLM-readable engineering dossier" href="./llms.txt">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jack Ma - Staff Backend &amp; AI Systems Engineer">
-<meta property="og:description" content="Staff Software Engineer at PayPal (11 yrs, 3M+ accounts/day). Multi-agent control plane, open-source validation gates, CFR poker solver, and shipped apps.">
+<meta property="og:title" content="Jack Ma - Staff Backend Engineer at PayPal">
+<meta property="og:description" content="11 years at PayPal (3M+ accounts/day at 99.999%). Multi-agent control plane, open-source validation gates, CFR poker solver, and shipped apps.">
 <meta property="og:url" content="https://jackma246.github.io/agentic-harness/">
 <meta property="og:image" content="https://jackma246.github.io/agentic-harness/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jack Ma - Staff Backend &amp; AI Systems Engineer">
-<meta name="twitter:description" content="Multi-agent control plane, open-source validation gates, CFR poker solver, and shipped apps.">
+<meta name="twitter:title" content="Jack Ma - Staff Backend Engineer at PayPal">
+<meta name="twitter:description" content="11 years at PayPal (3M+ accounts/day). Multi-agent control plane, open-source validation gates, CFR poker solver, and shipped apps.">
 <meta name="twitter:image" content="https://jackma246.github.io/agentic-harness/assets/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,14 +60,16 @@
 <style>
 :root{
   --bg:#f5f5f7;
+  --surface:#ffffff;
   --ink:#1d1d1f;
   --mute:#6e6e73;
   --line:#d2d2d7;
   --accent:#0066cc;
   --cta:#0071e3;
   --cta-hover:#0077ed;
-  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* Native SF Pro on macOS/iOS, crisp Inter fallback on Windows/Linux */
+  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",sans-serif;
+  --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",sans-serif;
   --mono:"SF Mono",ui-monospace,Menlo,Monaco,monospace;
   /* Strict 3-size body scale below hero: 32px / 17px / 14px */
   --text-heading:2rem;
@@ -77,30 +82,31 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
+code{font-family:var(--mono);font-size:max(0.875em,13px);color:var(--ink)}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-/* Navigation */
+/* Single-line desktop navigation (no consulting link in top nav) */
 .nav{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;padding:18px 0 12px;flex-wrap:wrap}
 .brand{font-family:var(--font-display);font-size:1.3125rem;font-weight:600;letter-spacing:-0.015em;color:var(--ink);white-space:nowrap}
 .nav-links{display:flex;align-items:center;gap:8px 18px;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute);flex-wrap:wrap}
 .nav-links a{white-space:nowrap;transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .nav-links a:hover{color:var(--ink)}
 
-/* Apple Store two-tone hero */
-.hero{padding:28px 0 34px}
+/* Hero opens straight into identity + scale + Dispatch stage above the fold */
+.hero{padding:24px 0 40px}
 .hero h1{
   font-family:var(--font-display);
   font-size:clamp(2.25rem,5vw,3.75rem);
   font-weight:600;
   line-height:1.06;
   letter-spacing:-0.015em;
-  max-width:24ch;
+  max-width:22ch;
   margin-bottom:14px;
 }
 .hero h1 .tone-mute{color:var(--mute)}
-.hero-sub{color:var(--mute);max-width:56ch;margin-bottom:20px}
+.hero-sub{color:var(--mute);max-width:58ch;margin-bottom:20px}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}
 .btn-primary{
   display:inline-flex;align-items:center;justify-content:center;
   padding:11px 22px;border-radius:980px;
@@ -111,13 +117,6 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 .btn-primary:hover{background:var(--cta-hover)}
 .text-link{font-size:var(--text-body);font-weight:400;color:var(--accent);transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .text-link:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* Tight, balanced section rhythm */
-.section{padding:40px 0;border-top:1px solid var(--line)}
-.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 20px;flex-wrap:wrap;margin-bottom:10px}
-.section h2{font-family:var(--font-display);font-size:var(--text-heading);font-weight:600;letter-spacing:0.004em;line-height:1.125}
-.section-intro{color:var(--mute);max-width:66ch;margin-bottom:8px}
-.meta-line{font-family:var(--mono);font-size:var(--text-sm);letter-spacing:0;color:var(--mute);margin-bottom:18px}
 
 /* Full-width flush segmented tab bar */
 .view-tabs{display:flex;width:100%;gap:22px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
@@ -133,57 +132,68 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
 .stage-frame img.on{display:block}
 .caption{font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute);margin-top:10px;max-width:74ch}
 
-/* Flat architectural breakdown */
-.spec-grid{display:grid;grid-template-columns:1fr;margin-top:24px;border-top:1px solid var(--line)}
+/* Sections */
+.section{padding:44px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 20px;flex-wrap:wrap;margin-bottom:10px}
+.section h2{font-family:var(--font-display);font-size:var(--text-heading);font-weight:600;letter-spacing:0.004em;line-height:1.125}
+.section-intro{color:var(--mute);max-width:66ch;margin-bottom:18px}
+
+/* PayPal Experience: 2-column architectural grid */
+.spec-grid{display:grid;grid-template-columns:1fr;margin-top:16px;border-top:1px solid var(--line)}
 .spec-item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:4px}
 .spec-item dt{font-size:var(--text-body);font-weight:600;color:var(--ink)}
 .spec-item dd{font-size:var(--text-body);color:var(--mute);max-width:68ch}
-.spec-item dd a{color:var(--accent)}
-.spec-item dd a:hover{text-decoration:underline;text-underline-offset:3px}
 
-.source-bar{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-family:var(--mono);font-size:var(--text-sm);letter-spacing:0;color:var(--accent)}
+/* Dispatch Architecture 2x2 summary (breaks vertical table monotony) */
+.arch-grid{display:grid;grid-template-columns:1fr;gap:20px 32px;margin-top:24px}
+.arch-col{padding-top:14px;border-top:1px solid var(--line)}
+.arch-col h3{font-size:var(--text-body);font-weight:600;color:var(--ink);margin-bottom:4px}
+.arch-col p{color:var(--mute);max-width:52ch}
+
+.source-bar{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-family:var(--mono);font-size:var(--text-sm);letter-spacing:0;color:var(--accent)}
 .source-bar a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .video-stage{margin-top:24px;border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.1);background:#090a0e;box-shadow:0 18px 44px -26px rgba(0,0,0,.25)}
 .video-stage video{width:100%;display:block}
 .video-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#111216;border-top:1px solid #26272e;color:#d2d2d7;font-size:var(--text-sm);letter-spacing:-0.01em}
 
-/* Media layouts */
+/* Poker 2-up spread */
 .two-up{display:grid;grid-template-columns:1fr;gap:16px}
-.four-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.four-up figure{min-width:0}
-.four-up img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 26px -16px rgba(0,0,0,.18)}
-.four-up figcaption{font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute);margin-top:6px}
 
-/* Compact 2x2 shipped projects grid */
-.projects-grid{display:grid;grid-template-columns:1fr;gap:24px 36px;margin-top:18px}
-.project-col{padding-top:16px;border-top:1px solid var(--line)}
-.project-col-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
-.project-col h3{font-size:var(--text-body);font-weight:600;color:var(--ink)}
-.project-col .sub-meta{font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute);white-space:nowrap}
-.project-col a.sub-meta{color:var(--accent)}
-.project-col a.sub-meta:hover{text-decoration:underline;text-underline-offset:3px}
-.project-col p{color:var(--mute);max-width:60ch;margin-bottom:8px}
-.project-col .stack-line{font-family:var(--mono);font-size:var(--text-sm);letter-spacing:0;color:var(--mute);margin-bottom:0}
-.project-col .stack-line a{color:var(--accent)}
-.project-col .stack-line a:hover{text-decoration:underline;text-underline-offset:3px}
-.thumbs{display:flex;gap:10px;margin-top:12px;align-items:flex-end}
-.thumbs img{height:84px;width:auto;border-radius:10px;border:1px solid rgba(0,0,0,.08)}
+/* Image-led Bento grid for Shipped Apps (zero text-only tiles) */
+.bento{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.bento-tile{background:var(--surface);border-radius:20px;padding:22px;border:1px solid rgba(0,0,0,.07);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.bento-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bento-tile h3{font-size:var(--text-body);font-weight:600;color:var(--ink)}
+.bento-meta{font-size:var(--text-sm);color:var(--mute);white-space:nowrap}
+.bento-tile a.bento-meta{color:var(--accent)}
+.bento-tile a.bento-meta:hover{text-decoration:underline;text-underline-offset:3px}
+.bento-tile p{color:var(--mute);max-width:58ch;margin-top:6px}
+.four-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.four-up figure{min-width:0}
+.four-up img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid rgba(0,0,0,.06)}
+.four-up figcaption{font-size:var(--text-sm);color:var(--mute);margin-top:5px}
+.bento-media{border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:#111216}
+.bento-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.bento-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bento-phones img{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,.08)}
 
 /* Footer */
-.foot{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding:24px 0 44px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:var(--text-sm);letter-spacing:-0.01em;color:var(--mute)}
 .foot-links{display:flex;gap:18px;flex-wrap:wrap}
 .foot-links a{transition:color 180ms cubic-bezier(0.22,1,0.36,1)}
 .foot-links a:hover{color:var(--ink)}
 
 @media(min-width:760px){
   .wrap{padding:0 32px}
-  .hero{padding:44px 0 40px}
-  .section{padding:52px 0}
+  .hero{padding:36px 0 48px}
+  .section{padding:56px 0}
   .spec-item{grid-template-columns:250px 1fr;gap:24px}
+  .arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .two-up{grid-template-columns:1fr 1fr}
   .four-up{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bento-wide{grid-column:1 / -1}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -196,55 +206,84 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
   <header class="nav">
     <a class="brand" href="./">Jack Ma</a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#experience">PayPal</a>
       <a href="#dispatch">Dispatch</a>
-      <a href="#poker">Poker</a>
-      <a href="#mama">Apps</a>
-      <a href="#experience">Experience</a>
-      <a href="./setup/">Team setups</a>
-      <a href="https://github.com/jackma246">GitHub</a>
-      <a href="https://www.linkedin.com/in/jack-ma-049a0666/">LinkedIn</a>
+      <a href="#poker">Poker Solver</a>
+      <a href="#apps">Shipped apps</a>
+      <a href="https://github.com/jackma246/agentic-harness">Harness repo</a>
     </nav>
   </header>
 
   <section class="hero">
-    <h1>Multi&#8209;agent tooling. <span class="tone-mute">High&#8209;scale platforms and shipped apps.</span></h1>
-    <p class="hero-sub">Staff Software Engineer at PayPal in San Jose (11 years on 3M+ accounts/day platforms). Outside work I build tools for running coding agents safely, a game-theory poker solver, and shipped apps.</p>
-    <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com">Email me</a>
+    <h1>Staff backend engineer. <span class="tone-mute">11&nbsp;years at PayPal, 3M+&nbsp;accounts/day.</span></h1>
+    <p class="hero-sub">San Jose, CA. Exploring Staff Backend and AI Systems roles. Outside work I build multi-agent developer tools, validation gates, and a CFR poker solver (zero employer code).</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:ruiqi.j.ma@gmail.com">Email me</a>
+      <a class="text-link" href="https://www.linkedin.com/in/jack-ma-049a0666/">LinkedIn</a>
+      <a class="text-link" href="https://github.com/jackma246">GitHub</a>
+    </div>
+
+    <div data-views>
+      <div class="view-tabs" role="tablist" aria-label="Dispatch views">
+        <button type="button" role="tab" data-vb="sessions" aria-selected="true">Dispatch · Sessions</button>
+        <button type="button" role="tab" data-vb="projects" aria-selected="false">Projects</button>
+        <button type="button" role="tab" data-vb="project" aria-selected="false">Inside a project</button>
+        <button type="button" role="tab" data-vb="session" aria-selected="false">Live session</button>
+        <button type="button" role="tab" data-vb="home" aria-selected="false">Home</button>
+      </div>
+      <div class="stage-frame">
+        <img class="on" data-v="sessions" src="./assets/dispatch-desktop.webp" width="1440" height="900" alt="Dispatch Sessions view: 16 concurrent Claude, Codex, and Gemini sessions across 9 repos with live diff counts, inline approvals, and 3-provider quota rings" data-c="Dispatch (demo world): desktop control plane supervising 16 concurrent Claude, Codex, and Gemini sessions across 9 repos with live diffs, inline approvals, and 3-provider quota rings.">
+        <img loading="lazy" data-v="projects" src="./assets/dispatch-projects.webp" width="1440" height="900" alt="Dispatch Projects overview showing 9 repos, per-repo session states, and live local dev server status" data-c="Projects view: per-repo session states, local dev server status across ports, and last activity.">
+        <img loading="lazy" data-v="project" src="./assets/dispatch-project.webp" width="1440" height="900" alt="Inside ferrywatch project in Dispatch showing linked vault note, server lifecycle with Tailscale toggle, and closed sessions" data-c="Inside a project: linked Obsidian vault note, local server start/stop with Tailscale toggle, closed sessions, and pinned docs.">
+        <img loading="lazy" data-v="session" src="./assets/dispatch-session.webp" width="1440" height="900" alt="Live Claude session inside loomnote showing transcript, terminal, changes and files tabs alongside a Fastlane approval card" data-c="Live session: transcript, terminal, diff, and file tabs alongside an inline permission approval card gated by ApprovalGuard.">
+        <img loading="lazy" data-v="home" src="./assets/dispatch-home.webp" width="1440" height="900" alt="Dispatch Home view showing mail, reminders, todos, and servers on the left with live approval queue and open sessions on the right" data-c="Home view: mail, reminders, to-dos, and server monitors on the left; live approval queue and open sessions on the right.">
+      </div>
+      <p class="caption" data-vc>Dispatch (demo world): desktop control plane supervising 16 concurrent Claude, Codex, and Gemini sessions across 9 repos with live diffs, inline approvals, and 3-provider quota rings.</p>
+    </div>
   </section>
 
   <main>
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2>PayPal (2015 to present, Staff since 2022)</h2>
+      </div>
+      <p class="section-intro">Onboarding, account provisioning, and policy platforms at global payments scale.</p>
+      <dl class="spec-grid">
+        <div class="spec-item"><dt>Account provisioning</dt><dd>3M+ new accounts per day at 99.999% uptime.</dd></div>
+        <div class="spec-item"><dt>Policy DSL</dt><dd>Rules language adopted by 11 engineering teams (3 scrum teams, 16 engineers).</dd></div>
+        <div class="spec-item"><dt>Global expansion</dt><dd>Shipped new product launches into 80+ countries in 5 months.</dd></div>
+        <div class="spec-item"><dt>CTO onboarding prototype</dt><dd>Cut business onboarding from 10-30 pages down to 6 clicks in under 2 minutes.</dd></div>
+        <div class="spec-item"><dt>Release engineering</dt><dd>Cut release cycle from 2 days to 4 hours via parallel suites and diff analysis (-30% rollbacks).</dd></div>
+        <div class="spec-item"><dt>Org-wide AI rollout</dt><dd>Drove 95% daily AI engineering tool adoption with +40% sprint velocity.</dd></div>
+        <div class="spec-item"><dt>Education</dt><dd>Carnegie Mellon University, B.S. Applied Mathematics, Computer Science minor.</dd></div>
+      </dl>
+    </section>
+
     <section id="dispatch" class="section">
       <div class="section-head">
-        <h2>Dispatch and validation gates</h2>
+        <h2>How Dispatch and the gates work</h2>
         <a class="text-link" href="https://github.com/jackma246/agentic-harness">Inspect repository &rarr;</a>
       </div>
-      <p class="section-intro">Desktop app for supervising Claude Code, Codex, and Gemini sessions in parallel, paired with zero-dependency pre-push and cross-family validation gates across 13 repos.</p>
-      <p class="meta-line">TypeScript (73k LOC) · Python stdlib · Unix sockets · RFC 8291/8292 Web Push · MLX Whisper</p>
+      <p class="section-intro">73k lines of TypeScript (Unix sockets, RFC 8291/8292 Web Push, offline MLX Whisper) paired with zero-dependency Python validation gates running across 13 personal repos.</p>
 
-      <div data-views>
-        <div class="view-tabs" role="tablist" aria-label="Dispatch views">
-          <button type="button" role="tab" data-vb="sessions" aria-selected="true">Sessions</button>
-          <button type="button" role="tab" data-vb="projects" aria-selected="false">Projects</button>
-          <button type="button" role="tab" data-vb="project" aria-selected="false">Inside a project</button>
-          <button type="button" role="tab" data-vb="session" aria-selected="false">Live session</button>
-          <button type="button" role="tab" data-vb="home" aria-selected="false">Home</button>
+      <div class="arch-grid">
+        <div class="arch-col">
+          <h3>Fast secret and bloat block</h3>
+          <p>Tier 0 runs in under 2 seconds on every push, blocking leaked keys, <code>.env</code> files, &gt;10 MB files, and tracked stale worktrees while flagging AI test bloat.</p>
         </div>
-        <div class="stage-frame">
-          <img class="on" data-v="sessions" src="./assets/dispatch-desktop.webp" width="1440" height="900" alt="Dispatch Sessions view: 16 concurrent Claude, Codex, and Gemini sessions across 9 repos with live diff counts, inline approvals, and 3-provider quota rings" data-c="Sessions (demo world): 16 concurrent Claude, Codex, and Gemini sessions across 9 repos, live diff counts, inline approvals, and 3-provider 5h/7d quota rings.">
-          <img loading="lazy" data-v="projects" src="./assets/dispatch-projects.webp" width="1440" height="900" alt="Dispatch Projects overview showing 9 repos, per-repo session states, and live local dev server status" data-c="Projects: per-repo session states, local dev server status across ports, and last activity.">
-          <img loading="lazy" data-v="project" src="./assets/dispatch-project.webp" width="1440" height="900" alt="Inside ferrywatch project in Dispatch showing linked vault note, server lifecycle with Tailscale toggle, and closed sessions" data-c="Inside a project: linked Obsidian vault note, local server start/stop with Tailscale toggle, closed sessions, and pinned docs.">
-          <img loading="lazy" data-v="session" src="./assets/dispatch-session.webp" width="1440" height="900" alt="Live Claude session inside loomnote showing transcript, terminal, changes and files tabs alongside a Fastlane approval card" data-c="Live session: transcript, terminal, diff, and file tabs alongside an inline permission approval card gated by ApprovalGuard.">
-          <img loading="lazy" data-v="home" src="./assets/dispatch-home.webp" width="1440" height="900" alt="Dispatch Home view showing mail, reminders, todos, and servers on the left with live approval queue and open sessions on the right" data-c="Home: mail, reminders, to-dos, and server monitors on the left; live approval queue and open sessions on the right.">
+        <div class="arch-col">
+          <h3>Stack-aware contract tests</h3>
+          <p>Tier 1 auto-detects the stack and runs typecheck, lint, and fast unit/contract tests (5 to 25 seconds), caching passing results by commit SHA so retries stay instant.</p>
         </div>
-        <p class="caption" data-vc>Sessions (demo world): 16 concurrent Claude, Codex, and Gemini sessions across 9 repos, live diff counts, inline approvals, and 3-provider 5h/7d quota rings.</p>
+        <div class="arch-col">
+          <h3>Cross-family high-risk review</h3>
+          <p>Tier 2 triggers only on auth, payments, migrations, deploy, hooks, vault, or &gt;400 lines. A different model family blocks only on P0/P1 bugs backed by <code>file:line</code> and a trace.</p>
+        </div>
+        <div class="arch-col">
+          <h3>Verified terminal approvals</h3>
+          <p><code>ApprovalGuard</code> re-reads the live terminal and verifies a sha256 prompt hash, option label, cursor focus, and post-Enter clear check before any keystroke goes out.</p>
+        </div>
       </div>
-
-      <dl class="spec-grid">
-        <div class="spec-item"><dt>Fast secret and bloat block</dt><dd>Tier 0 runs in under 2 seconds on every push, blocking leaked keys, <code>.env</code> files, &gt;10 MB files, and tracked stale worktrees while flagging test bloat.</dd></div>
-        <div class="spec-item"><dt>Stack-aware contract tests</dt><dd>Tier 1 auto-detects the stack and runs typecheck, lint, and fast unit/contract tests (5 to 25 seconds), caching passing results by commit SHA so retries stay instant.</dd></div>
-        <div class="spec-item"><dt>Cross-family high-risk review</dt><dd>Tier 2 triggers only on auth, payments, migrations, deploy, hooks, vault, or &gt;400 lines. A different model family reviews the diff and blocks only on P0/P1 bugs backed by <code>file:line</code> and a trace.</dd></div>
-        <div class="spec-item"><dt>Verified terminal approvals</dt><dd><code>ApprovalGuard</code> re-reads the live terminal and verifies a sha256 prompt hash, option label, cursor focus, and post-Enter clear check before any keystroke is sent.</dd></div>
-      </dl>
 
       <div class="source-bar">
         <a href="https://github.com/jackma246/agentic-harness/blob/main/harness/push_gate.py">push_gate.py</a>
@@ -271,7 +310,6 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
         <h2>Poker Trainer and CFR Solver</h2>
       </div>
       <p class="section-intro">Poker study app that solves game-theory strategies and explains each decision without letting the AI coach contradict the math. Built on a TypeScript engine (<code>packages/poker-core</code>) using Discounted CFR and a neural leaf evaluator (<code>LeafNet v4</code>, 14.2 mbb exploitability gap at 100bb).</p>
-      <p class="meta-line">TypeScript · DCFR · LeafNet v4 · Node locking · Wilson confidence intervals</p>
       <div class="two-up">
         <div class="stage-frame"><img class="on" loading="lazy" src="./assets/poker-preflop.webp" width="1280" height="860" alt="Poker Trainer preflop equilibrium view showing 6-Max 100bb BTN RFI with 14.2 mbb CFR gap, LeafNet v4, and 13x13 mixed-frequency range grid"></div>
         <div class="stage-frame"><img class="on" loading="lazy" src="./assets/poker-daily.webp" width="1280" height="860" alt="Poker Trainer drill table showing Q spades 7 diamonds 2 clubs flop with hero holding A spades K diamonds and street-by-street action log"></div>
@@ -279,92 +317,65 @@ code{font-family:var(--mono);font-size:0.875em;color:var(--ink)}
       <p class="caption">Solved 6-Max 100bb ranges, exploitative opponent adjustments, and leak detection backed by Wilson confidence intervals.</p>
     </section>
 
-    <section id="mama" class="section">
+    <section id="apps" class="section">
       <div class="section-head">
-        <h2>Mama It's Me</h2>
-        <a class="text-link" href="https://mamaitsme.com">mamaitsme.com &rarr;</a>
+        <h2>Shipped apps</h2>
       </div>
-      <p class="section-intro">Personalized picture-book store in production. Upload family photos, choose from 9 illustration styles, and keep character identity consistent across every page through Stripe checkout and Prodigi print fulfillment.</p>
-      <p class="meta-line">Next.js · Postgres · Stripe · Prodigi · OpenAI + Gemini image pipeline</p>
-      <div class="four-up">
-        <figure><img loading="lazy" src="./assets/storybook-classic.webp" width="900" height="900" alt="Classic picture-book illustration style"><figcaption>Classic</figcaption></figure>
-        <figure><img loading="lazy" src="./assets/storybook-papercut.webp" width="900" height="900" alt="Paper cut illustration style"><figcaption>Paper cut</figcaption></figure>
-        <figure><img loading="lazy" src="./assets/storybook-felt.webp" width="900" height="900" alt="Felt wool illustration style"><figcaption>Felt</figcaption></figure>
-        <figure><img loading="lazy" src="./assets/storybook-linocut.webp" width="900" height="900" alt="Linocut print illustration style"><figcaption>Linocut</figcaption></figure>
-      </div>
-    </section>
 
-    <section id="more" class="section">
-      <div class="section-head">
-        <h2>Shipped apps and side builds</h2>
-      </div>
-      <div class="projects-grid">
-        <article class="project-col">
-          <div class="project-col-head"><h3>Mochitama</h3><span class="sub-meta">App Store · 2,124 commits</span></div>
-          <p>Pixel-art virtual pet for iPhone with day and night room states, wardrobe items, and a 6 am rotating shop.</p>
-          <p class="stack-line">iOS · Pixel asset pipeline</p>
-          <div class="thumbs">
+      <div class="bento">
+        <article class="bento-tile bento-wide">
+          <div>
+            <div class="bento-head"><h3>Mama It's Me</h3><a class="bento-meta" href="https://mamaitsme.com">mamaitsme.com &rarr;</a></div>
+            <p>Personalized picture-book store in production (Next.js, Postgres, Stripe, Prodigi fulfillment, OpenAI + Gemini). Keeps character identity consistent across 9 illustration styles.</p>
+          </div>
+          <div class="four-up">
+            <figure><img loading="lazy" src="./assets/storybook-classic.webp" width="900" height="900" alt="Classic picture-book illustration style"><figcaption>Classic</figcaption></figure>
+            <figure><img loading="lazy" src="./assets/storybook-papercut.webp" width="900" height="900" alt="Paper cut illustration style"><figcaption>Paper cut</figcaption></figure>
+            <figure><img loading="lazy" src="./assets/storybook-felt.webp" width="900" height="900" alt="Felt wool illustration style"><figcaption>Felt</figcaption></figure>
+            <figure><img loading="lazy" src="./assets/storybook-linocut.webp" width="900" height="900" alt="Linocut print illustration style"><figcaption>Linocut</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="bento-tile">
+          <div>
+            <div class="bento-head"><h3>Mochitama</h3><span class="bento-meta">App Store</span></div>
+            <p>Pixel-art virtual pet for iPhone (2,124 commits) with day/night room states and a 6 am rotating shop.</p>
+          </div>
+          <div class="bento-phones">
             <img loading="lazy" src="./assets/mochitama-day.webp" alt="Mochitama day room">
             <img loading="lazy" src="./assets/mochitama-night.webp" alt="Mochitama night room">
             <img loading="lazy" src="./assets/mochitama-shop.webp" alt="Mochitama shop screen">
           </div>
         </article>
 
-        <article class="project-col">
-          <div class="project-col-head"><h3>Dip &amp; Sprinkle</h3><a class="sub-meta" href="https://dipsprinkle.com">dipsprinkle.com &rarr;</a></div>
-          <p>Production storefront for a Bay Area cottage-food bakery with mobile catalog and custom order flows.</p>
-          <p class="stack-line">Production storefront · <a href="https://github.com/jackma246/luna-rose-sweets">Public repo</a></p>
-          <div class="thumbs">
-            <img loading="lazy" src="./assets/dipsprinkle-spread.webp" alt="Dip and Sprinkle packaging">
+        <article class="bento-tile">
+          <div>
+            <div class="bento-head"><h3>Shuttle Break</h3><span class="bento-meta">Godot 4 · Roblox</span></div>
+            <p>1v1 and 2v2 badminton game with custom shuttlecock drag physics, lag-compensated hit validation, and sculpted 3D rigs.</p>
+          </div>
+          <div class="bento-media">
+            <img loading="lazy" src="./assets/shuttle-break.webp" width="1200" height="720" alt="Shuttle Break 3D doubles badminton arena render">
           </div>
         </article>
 
-        <article class="project-col">
-          <div class="project-col-head"><h3>Shuttle Break</h3><span class="sub-meta">Godot 4 · Roblox</span></div>
-          <p>Competitive 1v1 cel-shaded badminton game with custom shuttlecock drag physics, lag-compensated multiplayer (~120ms), and ranked matchmaking.</p>
-          <p class="stack-line">Godot 4 · Luau netcode · Custom physics</p>
-        </article>
-
-        <article class="project-col">
-          <div class="project-col-head"><h3>Style &amp; Animation Studio</h3><span class="sub-meta">91 styles · Pipeline</span></div>
-          <p>Local art-direction library and animation dashboard with 91 cataloged visual styles, automated LoRA training, video rendering, voiceover, and cut assembly.</p>
-          <p class="stack-line">Node · Python · LoRA training · Video &amp; captions</p>
+        <article class="bento-tile">
+          <div>
+            <div class="bento-head"><h3>Dip &amp; Sprinkle</h3><a class="bento-meta" href="https://dipsprinkle.com">dipsprinkle.com &rarr;</a></div>
+            <p>Production storefront for a Bay Area cottage-food bakery with mobile catalog and custom order flows.</p>
+          </div>
+          <div class="bento-media">
+            <img loading="lazy" src="./assets/dipsprinkle-spread.webp" width="754" height="754" alt="Dip and Sprinkle packaging and catalog">
+          </div>
         </article>
       </div>
-    </section>
-
-    <section id="tradeoffs" class="section">
-      <div class="section-head">
-        <h2>Notes and boundaries</h2>
-        <a class="text-link" href="./llms.txt">llms.txt &rarr;</a>
-      </div>
-      <dl class="spec-grid" style="margin-top:12px">
-        <div class="spec-item"><dt>Anti-bloat testing</dt><dd>Pruned 28 brittle UI micro-test files in Dispatch (652k down to 4.7k assertions) and replaced 5-second wall-clock sleeps with injected 250ms timeouts while keeping every boundary and parser contract test.</dd></div>
-        <div class="spec-item"><dt>IP and COI boundary</dt><dd>All public repositories and apps on this page were built on personal time and hardware with zero employer code. Team setup engagements (<a href="./setup/">/setup</a>) are strictly non-fintech.</dd></div>
-      </dl>
-    </section>
-
-    <section id="experience" class="section">
-      <div class="section-head">
-        <h2>PayPal (2015 to present, Staff since 2022)</h2>
-      </div>
-      <dl class="spec-grid" style="margin-top:12px">
-        <div class="spec-item"><dt>Account creation and provisioning</dt><dd>3M+ new accounts per day at 99.999% uptime.</dd></div>
-        <div class="spec-item"><dt>Policy DSL</dt><dd>Rules language adopted by 11 teams across 3 scrum teams (16 engineers).</dd></div>
-        <div class="spec-item"><dt>Global expansion</dt><dd>New product launches into 80+ countries in 5 months.</dd></div>
-        <div class="spec-item"><dt>CTO onboarding prototype</dt><dd>Cut business onboarding from 10-30 pages down to 6 clicks in under 2 minutes.</dd></div>
-        <div class="spec-item"><dt>Release engineering</dt><dd>Cut release cycle from 2 days to 4 hours via parallel suites and diff analysis (-30% rollbacks).</dd></div>
-        <div class="spec-item"><dt>Org-wide AI rollout</dt><dd>Drove 95% daily AI engineering tool adoption with +40% sprint velocity.</dd></div>
-        <div class="spec-item"><dt>Education</dt><dd>Carnegie Mellon University, B.S. Applied Mathematics, Computer Science minor.</dd></div>
-      </dl>
     </section>
   </main>
 
   <footer class="foot">
-    <span>Jack Ma · San Jose, CA</span>
+    <span>Jack Ma · San Jose, CA · Personal work only (zero employer code)</span>
     <div class="foot-links">
-      <a href="./setup/">Team setups</a>
       <a href="./llms.txt">llms.txt</a>
+      <a href="./setup/">Team AI setups</a>
       <a href="https://github.com/jackma246/agentic-harness">agentic-harness</a>
       <a href="https://github.com/jackma246">GitHub</a>
       <a href="https://www.linkedin.com/in/jack-ma-049a0666/">LinkedIn</a>

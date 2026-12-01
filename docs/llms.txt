@@ -19,7 +19,7 @@
 
 ## Verified Production Scale (PayPal, 2015 - Present)
 - Account creation & provisioning: 3M+ new accounts/day at 99.999% uptime.
-- Policy DSL: Designed a rules language adopted by 11 teams across 3 scrum teams (16 engineers).
+- Policy DSL: Designed a rules language adopted by 11 engineering teams (3 scrum teams, 16 engineers).
 - International expansion: Shipped product launches into 80+ countries in 5 months.
 - Executive prototype: Built a business onboarding prototype with the CTO cutting 10-30 pages down to 6 clicks (<2 min).
 - Release engineering: Cut release cycle from 2 days to 4 hours via parallel suites and diff analysis (-30% rollbacks).
@@ -56,5 +56,5 @@
 
 ## Engineering Trade-Offs & Boundaries
 - Cross-family review: Same-model self-review correlates on blind spots; Tier 2 routes correctness review to a different provider family with strict P0/P1 proof requirements.
-- Test-suite hygiene: Pruned 28 brittle UI micro-test files in Dispatch (652k -> 4.7k expect calls) and replaced 5s wall-clock test sleeps with injected 250ms timeouts to avoid green-mirage CI.
+- Test-suite hygiene: Pruned 28 brittle UI micro-test files in Dispatch and replaced 5-second wall-clock test sleeps with injected 250ms timeouts to avoid false-green CI bloat while keeping every boundary and parser contract test.
 - IP & COI boundary: All public code and side apps were built on personal hardware and personal time with zero employer code; advisory and setup engagements are strictly non-fintech.
